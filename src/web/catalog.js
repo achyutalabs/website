@@ -8,7 +8,7 @@ export const SHELVES = [
     headline: 'Small things for a new home.', intro: 'Vases, wall pieces and showpieces, in the colour you pick. Good for housewarmings.' },
   { key: 'desk', name: 'Desk and workspace', short: 'Desk', sub: 'Stands, holders', tint: 'sky', img: '/img/penstand.webp',
     headline: 'A desk they\'ll enjoy.', intro: 'Pen stands, laptop stands and organisers for a first job or a new office.' },
-  { key: 'fidget', name: 'Fidgets and desk toys', short: 'Fidgets', sub: 'From ₹249', tint: 'mint', img: '/img/dragon.webp',
+  { key: 'fidget', name: 'Fidgets and desk toys', short: 'Fidgets', sub: 'From ₹249', tint: 'mint', img: '/img/fidget-trio.webp',
     headline: 'Something for restless hands.', intro: 'Fidgets, puzzles and flexi pieces for desks and grown-ups.' },
   { key: 'return-gift', name: 'Return gifts', sub: 'Name keychains', tint: 'peach', img: '/img/namekeys.webp',
     headline: 'Little things that add up.', intro: 'Name keychains and small gifts, from 10 to 500 pieces.' },
