@@ -306,3 +306,65 @@ a.al-btn{text-decoration:none}
 .hc-dots a[aria-current="true"]{width:22px;opacity:.85}
 @media (min-width:1000px){.hc-h{font-size:58px;line-height:1}.hc-slide{border-radius:0}}
 @media (prefers-reduced-motion:reduce){.hc-dots a{transition:none}}
+/* desktop polish: hero size, square slide images, people row, type scale */
+.al-trust{font-size:13px;font-weight:500;color:var(--ink-muted);gap:6px 28px;padding:10px 16px}
+.al-trust li::before{font-size:10px;vertical-align:1px}
+@media (min-width:1000px){
+  .hc-slide{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;padding:40px 48px;align-items:center}
+  .hc-slide .al-hero-stage img{aspect-ratio:16/9;max-height:420px;width:100%}
+  .hc-slide .al-hero-stage img.sq{aspect-ratio:1/1;width:auto;height:420px;max-width:100%;margin:0 0 0 auto;object-fit:cover}
+  .hc-slide h1,.hc-h{font-size:52px;line-height:1.02}
+  .hc-slide .al-hero-copy p{font-size:17px;line-height:26px;max-width:440px}
+  .rail{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:16px;overflow:visible;margin:0;padding:0}
+  .rail .al-pb{width:auto}
+  .rail .al-pb-disc{width:112px;height:112px}
+  .al-pb-lbl{font-size:14px;text-align:center}
+  .h2{font-size:26px}
+}
+/* ===== layout system: one content column, one type scale ===== */
+:root{--wrap:1200px;--gutter:16px}
+@media (min-width:1000px){:root{--gutter:32px}}
+.sec,.crumbs,.pdp{padding-left:var(--gutter);padding-right:var(--gutter);box-sizing:border-box}
+.hc-slide{padding-left:var(--gutter);padding-right:var(--gutter)}
+/* bands sit inside the same column as every other section */
+.sec.box-band,.sec.mto-block{margin:12px var(--gutter);padding:24px}
+@media (min-width:1000px){
+  .sec.box-band,.sec.mto-block{max-width:calc(var(--wrap) - 2*var(--gutter));margin:16px auto;padding:32px}
+  .sec{padding-top:32px;padding-bottom:32px}
+  .h2,.season-card b{font-size:28px;line-height:1.15}
+  .door b{font-size:20px}
+  .door,.season-card{padding:24px 28px}
+}
+.story p{max-width:640px}
+
+/* narrow flows (figurines, checkout, pay) keep their column; boxes inside them match it */
+.sec.box{margin:16px auto 32px;padding:20px 24px;max-width:calc(var(--wrap) - 2*var(--gutter))}
+.fig ~ .sec.box.how{max-width:560px}
+@media (max-width:999px){.sec.box{margin-left:var(--gutter);margin-right:var(--gutter)}}
+/* header + footer content aligned to the page column */
+@media (min-width:1000px){
+  .hdr,.al-ftr{padding-left:max(var(--gutter),calc((100% - var(--wrap))/2 + var(--gutter)));padding-right:max(var(--gutter),calc((100% - var(--wrap))/2 + var(--gutter)))}
+  .hc-slide{padding-top:32px;padding-bottom:32px}
+}
+/* product card type: name leads, price second */
+.al-pc-name,.al-pc h3{font-size:15px;line-height:20px;font-weight:600}
+.al-pc-price strong{font-size:15px;font-weight:700}
+/* made-to-order block: plain section, no band */
+.sec.mto-block{background:none;padding:32px var(--gutter);margin:0 auto;max-width:var(--wrap)}
+@media (min-width:1000px){
+  .hc-slide .al-hero-stage img{height:380px;max-height:none;width:100%;aspect-ratio:auto;object-fit:cover}
+  .hc-slide .al-hero-stage img.sq{width:380px;height:380px;object-fit:cover}
+  .hc-dots{padding:12px 0}
+}
+/* figurines page: form left, how-it-works right on desktop */
+.how img{display:none}
+@media (min-width:1000px){
+  .fig-page{display:grid;grid-template-columns:minmax(0,600px) 380px;column-gap:56px;justify-content:center;max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter);box-sizing:border-box}
+  .fig-page>.sec{padding-left:0;padding-right:0;max-width:none;margin:0}
+  .fig-page>.page-h{grid-column:1}
+  .fig-page>.fig{grid-column:1;padding-top:0}
+  .fig-page>.sec.box.how{grid-column:2;grid-row:1/span 2;align-self:start;position:sticky;top:96px;margin:32px 0;padding:24px;max-width:none}
+  .how img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:12px;margin-top:16px}
+}
+@media (min-width:1000px){.fig-page>.fig{padding-bottom:56px}}
+.pdp-media img{aspect-ratio:1/1;object-fit:cover;width:100%;height:auto}

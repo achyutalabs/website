@@ -10,8 +10,8 @@ export const SHELVES = [
     headline: 'A desk they\'ll enjoy.', intro: 'Pen stands, laptop stands and organisers for a first job or a new office.' },
   { key: 'fidget', name: 'Fidgets and desk toys', short: 'Fidgets', sub: 'From ₹249', tint: 'mint', img: '/img/fidget-trio.webp',
     headline: 'Something for restless hands.', intro: 'Fidgets, puzzles and flexi pieces for desks and grown-ups.' },
-  { key: 'return-gift', name: 'Return gifts', sub: 'Name keychains', tint: 'peach', img: '/img/namekeys.webp',
-    headline: 'Little things that add up.', intro: 'Name keychains and small gifts, from 10 to 500 pieces.' },
+  { key: 'return-gift', name: 'Keychains', sub: 'With a name', tint: 'peach', img: '/img/namekeys.webp',
+    headline: 'Keychains with a name.', intro: 'Name keychains for one person or a whole party, from 1 to 500 pieces.' },
 ];
 
 // word: key into the regional word set (mother/father) or a plain label.

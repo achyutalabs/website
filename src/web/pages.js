@@ -68,7 +68,7 @@ function heroCarousel(ctx, live) {
     <div class="al-hero-copy"><span class="al-kicker">${s.kicker}</span>${i ? html`<h2 class="hc-h">${s.title}</h2>` : html`<h1>${s.title}</h1>`}<p>${s.text}</p>
       <div class="al-hero-ctas">${s.ctas.map(([h, l, k]) => html`<a class="al-btn al-btn-${k} al-btn-md" href="${h}">${l}</a>`)}</div></div>
     <div class="al-hero-stage">${s.imgDesk ? html`<picture><source media="(min-width:900px)" srcset="${s.imgDesk}"><img src="${s.img}" alt="${s.alt}" width="900" height="900" fetchpriority="high"></picture>`
-      : html`<img src="${s.img}" alt="${s.alt}" width="900" height="900" loading="lazy">`}</div></div>`)}</div>
+      : html`<img class="sq" src="${s.img}" alt="${s.alt}" width="900" height="900" loading="lazy">`}</div></div>`)}</div>
   ${slides.length > 1 ? html`<div class="hc-dots">${slides.map((s, i) => html`<a href="#hc-${i}" aria-label="Slide ${i + 1}" ${i ? '' : raw('aria-current="true"')}></a>`)}</div>` : ''}
 </section>`;
 }
@@ -79,10 +79,11 @@ export function home(ctx, { products, seasons }) {
   const seasonal = live ? products.filter(p => p.season === live.key) : [];
   const seasonTileImg = (seasonal[4] && img(seasonal[4])) || '/img/xmas.webp';
   const fresh = products.filter(p => p.kind !== 'photo' && !p.season && p.photos && !used.has(img(p)) && used.add(img(p))).slice(0, 8);
+  fresh.length = fresh.length >= 4 ? fresh.length - (fresh.length % 4) : fresh.length;
   
   const body = html`
 ${heroCarousel(ctx, live)}
-<ul class="al-trust"><li>Made to order</li><li>Checked by hand</li><li>Packed by hand</li><li>Pay by UPI</li><li>A real person on WhatsApp</li></ul>
+<ul class="al-trust"><li>Made to order</li><li>Checked by hand</li><li>Pay by UPI</li><li>Ships across India</li></ul>
 <section class="sec">${sectionHead('', 'Who\'s it for?')}
   <div class="rail">${PEOPLE.map(p => html`<a href="/gifts-for/${p.key}" class="al-pb"><span class="al-pb-disc" style="background:var(--pastel-${p.tint})"><img src="${p.img}" alt="" loading="lazy"></span><span class="al-pb-lbl">${personLabel(ctx, p)}</span></a>`)}</div></section>
 ${live ? html`<section class="sec"><a class="season-card" href="/season/${live.key}"><span class="lbl">Pre-order now</span><b>${live.headline || live.name}</b><span>Order by ${fmtLong(live.order_by)} · ships from ${fmtLong(live.ships)}</span><span class="more">See the collection →</span></a></section>` : ''}
@@ -283,7 +284,7 @@ ${o ? html`<section class="sec box"><b>${o.order_no}</b> · ${formatINR(o.total_
 export function figurines(ctx, { preview } = {}) {
   const s = ctx.settings;
   const chips = (name, label, opts) => html`<div class="al-chips" role="radiogroup" aria-label="${label}"><span class="al-chips-lbl">${label}</span><div class="al-chips-row">${opts.map(([v, l, note], i) => html`<label class="al-chip${i ? '' : ' is-on'}"><input type="radio" name="${name}" value="${v}" ${i ? '' : raw('checked')} class="al-sr">${l}${note ? html`<small>${note}</small>` : ''}</label>`)}</div></div>`;
-  const body = html`<section class="sec page-h"><span class="lbl">From your photo</span><h1 class="h1">Your people, made small.</h1>
+  const body = html`<div class="fig-page"><section class="sec page-h"><span class="lbl">From your photo</span><h1 class="h1">Your people, made small.</h1>
 <p>Upload a photo and see your figurine in about 30 seconds. The preview is free, you get ${s.free_preview_changes} free changes, and you pay only after you approve it.</p></section>
 <form class="sec fig" id="fig" data-changes="${s.free_preview_changes}" ${preview ? raw(`data-preview="${preview.id}"`) : ''} data-site-key="${ctx.turnstileKey || ''}">
   <div data-step="choose">
@@ -313,7 +314,7 @@ export function figurines(ctx, { preview } = {}) {
     <p class="muted small center">Free preview. You pay only after you approve. Ready in about ${s.make_days + 3} days after payment.</p>
   </div>
 </form>
-<section class="sec box how"><b>How it works</b><ol><li>Pick who's in it and the style.</li><li>Upload a photo and see your preview in about 30 seconds.</li><li>Ask for up to ${s.free_preview_changes} free changes.</li><li>Approve it, and we send the price and a UPI link on WhatsApp.</li><li>We make it by hand and ship it across India.</li></ol></section>`;
+<section class="sec box how"><b>How it works</b><ol><li>Pick who's in it and the style.</li><li>Upload a photo and see your preview in about 30 seconds.</li><li>Ask for up to ${s.free_preview_changes} free changes.</li><li>Approve it, and we send the price and a UPI link on WhatsApp.</li><li>We make it by hand and ship it across India.</li></ol><img src="/img/family.webp" alt="" loading="lazy" width="600" height="600"></section></div>`;
   return page(ctx, { title: 'Custom figurines from your photo', body, path: '/figurines', tab: 'fig', noindex: !!preview,
     scripts: ['/js/figurines.js'] });
 }
