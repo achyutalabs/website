@@ -7,6 +7,10 @@
       root.querySelectorAll('.swatch').forEach(function (x) { x.classList.remove('is-on'); x.setAttribute('aria-pressed', 'false'); });
       b.classList.add('is-on'); b.setAttribute('aria-pressed', 'true'); colour = b.dataset.colour;
       var n = root.querySelector('[data-colour-name]'); if (n) n.textContent = colour;
+      var v = p.variants && p.variants[colour], im = root.querySelector('.pdp-media img');
+      if (im) { if (!im.dataset.orig) im.dataset.orig = im.src; im.src = v || im.dataset.orig; im.alt = p.name + (v ? ' in ' + colour : ''); }
+      var wa = root.querySelector('.al-btn-whatsapp');
+      if (wa && wa.dataset.msg) wa.href = wa.href.split('?')[0] + '?text=' + encodeURIComponent(wa.dataset.msg + ' in ' + colour + ' (' + p.sku + ').');
     });
   });
   var btn = root.querySelector('[data-add]'); if (!btn) return;

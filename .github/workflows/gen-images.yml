@@ -16,15 +16,16 @@ jobs:
       - name: Run script
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python3 tools/gemini-images/make_images.py "${{ github.event.inputs.only }}"
+        run: |
+          if [ "${{ github.event.inputs.only }}" = "variants" ]; then python3 tools/gemini-images/make_variants.py; else python3 tools/gemini-images/make_images.py "${{ github.event.inputs.only }}"; fi
       - name: Push results to branch images-out
         run: |
-          mkdir /tmp/o && cp tools/gemini-images/out/*.png /tmp/o/ || exit 0
+          mkdir -p /tmp/o/var && (cp tools/gemini-images/out/*.png /tmp/o/ 2>/dev/null; cp tools/gemini-images/out/var/*.png /tmp/o/var/ 2>/dev/null; true)
           git config user.name "image-bot"; git config user.email "image-bot@users.noreply.github.com"
           git fetch origin images-out || true
           git checkout -B images-out ${{ github.sha }} 2>/dev/null
           git checkout origin/images-out -- out 2>/dev/null || true
-          mkdir -p out && cp /tmp/o/*.png out/ && git add -f out && git commit -qm "Gemini images" && git push -f origin images-out
+          mkdir -p out/var && cp -r /tmp/o/. out/ && git add -f out && git commit -qm "Gemini images" && git push -f origin images-out
       - uses: actions/upload-artifact@v4
         with:
           name: gemini-images

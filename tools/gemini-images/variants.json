@@ -1,0 +1,332 @@
+[
+ {
+  "name": "vase-spiral-jamun",
+  "sku": "VASE-SPIRAL",
+  "colour": "Jamun",
+  "input": "public/img/vase.webp"
+ },
+ {
+  "name": "vase-spiral-white",
+  "sku": "VASE-SPIRAL",
+  "colour": "White",
+  "input": "public/img/vase.webp"
+ },
+ {
+  "name": "vase-spiral-mint",
+  "sku": "VASE-SPIRAL",
+  "colour": "Mint",
+  "input": "public/img/vase.webp"
+ },
+ {
+  "name": "vase-spiral-butter",
+  "sku": "VASE-SPIRAL",
+  "colour": "Butter",
+  "input": "public/img/vase.webp"
+ },
+ {
+  "name": "vase-spiral-black",
+  "sku": "VASE-SPIRAL",
+  "colour": "Black",
+  "input": "public/img/vase.webp"
+ },
+ {
+  "name": "decor-figure-flower-white",
+  "sku": "DECOR-FIGURE-FLOWER",
+  "colour": "White",
+  "input": "public/img/decor-flower-figure.webp"
+ },
+ {
+  "name": "decor-figure-flower-black",
+  "sku": "DECOR-FIGURE-FLOWER",
+  "colour": "Black",
+  "input": "public/img/decor-flower-figure.webp"
+ },
+ {
+  "name": "decor-figure-flower-butter",
+  "sku": "DECOR-FIGURE-FLOWER",
+  "colour": "Butter",
+  "input": "public/img/decor-flower-figure.webp"
+ },
+ {
+  "name": "decor-floating-hand-white",
+  "sku": "DECOR-FLOATING-HAND",
+  "colour": "White",
+  "input": "public/img/decor-floating-hand.webp"
+ },
+ {
+  "name": "decor-floating-hand-black",
+  "sku": "DECOR-FLOATING-HAND",
+  "colour": "Black",
+  "input": "public/img/decor-floating-hand.webp"
+ },
+ {
+  "name": "decor-floating-hand-jamun",
+  "sku": "DECOR-FLOATING-HAND",
+  "colour": "Jamun",
+  "input": "public/img/decor-floating-hand.webp"
+ },
+ {
+  "name": "decor-honeycomb-white",
+  "sku": "DECOR-HONEYCOMB",
+  "colour": "White",
+  "input": "public/img/decor-honeycomb.webp"
+ },
+ {
+  "name": "decor-honeycomb-jamun",
+  "sku": "DECOR-HONEYCOMB",
+  "colour": "Jamun",
+  "input": "public/img/decor-honeycomb.webp"
+ },
+ {
+  "name": "vase-interlock-white",
+  "sku": "VASE-INTERLOCK",
+  "colour": "White",
+  "input": "public/img/real-knot-vases.webp"
+ },
+ {
+  "name": "vase-interlock-jamun",
+  "sku": "VASE-INTERLOCK",
+  "colour": "Jamun",
+  "input": "public/img/real-knot-vases.webp"
+ },
+ {
+  "name": "fidget-dragon-jamun",
+  "sku": "FIDGET-DRAGON",
+  "colour": "Jamun",
+  "input": "public/img/dragon.webp"
+ },
+ {
+  "name": "fidget-dragon-black",
+  "sku": "FIDGET-DRAGON",
+  "colour": "Black",
+  "input": "public/img/dragon.webp"
+ },
+ {
+  "name": "desk-pen-name-jamun",
+  "sku": "DESK-PEN-NAME",
+  "colour": "Jamun",
+  "input": "public/img/penstand.webp"
+ },
+ {
+  "name": "desk-pen-name-white",
+  "sku": "DESK-PEN-NAME",
+  "colour": "White",
+  "input": "public/img/penstand.webp"
+ },
+ {
+  "name": "desk-pen-name-black",
+  "sku": "DESK-PEN-NAME",
+  "colour": "Black",
+  "input": "public/img/penstand.webp"
+ },
+ {
+  "name": "desk-pen-name-sky",
+  "sku": "DESK-PEN-NAME",
+  "colour": "Sky",
+  "input": "public/img/penstand.webp"
+ },
+ {
+  "name": "desk-laptop-orange",
+  "sku": "DESK-LAPTOP",
+  "colour": "Orange",
+  "input": "public/img/real-laptop-stand.webp"
+ },
+ {
+  "name": "desk-laptop-black",
+  "sku": "DESK-LAPTOP",
+  "colour": "Black",
+  "input": "public/img/real-laptop-stand.webp"
+ },
+ {
+  "name": "desk-laptop-white",
+  "sku": "DESK-LAPTOP",
+  "colour": "White",
+  "input": "public/img/real-laptop-stand.webp"
+ },
+ {
+  "name": "desk-cards-black",
+  "sku": "DESK-CARDS",
+  "colour": "Black",
+  "input": "public/img/desk-card-holder.webp"
+ },
+ {
+  "name": "desk-cards-white",
+  "sku": "DESK-CARDS",
+  "colour": "White",
+  "input": "public/img/desk-card-holder.webp"
+ },
+ {
+  "name": "desk-cards-jamun",
+  "sku": "DESK-CARDS",
+  "colour": "Jamun",
+  "input": "public/img/desk-card-holder.webp"
+ },
+ {
+  "name": "desk-cable-black",
+  "sku": "DESK-CABLE",
+  "colour": "Black",
+  "input": "public/img/desk-cable-winder.webp"
+ },
+ {
+  "name": "desk-cable-white",
+  "sku": "DESK-CABLE",
+  "colour": "White",
+  "input": "public/img/desk-cable-winder.webp"
+ },
+ {
+  "name": "key-name-jamun",
+  "sku": "KEY-NAME",
+  "colour": "Jamun",
+  "input": "public/img/keychain.webp"
+ },
+ {
+  "name": "key-name-white",
+  "sku": "KEY-NAME",
+  "colour": "White",
+  "input": "public/img/keychain.webp"
+ },
+ {
+  "name": "key-name-black",
+  "sku": "KEY-NAME",
+  "colour": "Black",
+  "input": "public/img/keychain.webp"
+ },
+ {
+  "name": "key-name-red",
+  "sku": "KEY-NAME",
+  "colour": "Red",
+  "input": "public/img/keychain.webp"
+ },
+ {
+  "name": "key-name-sky",
+  "sku": "KEY-NAME",
+  "colour": "Sky",
+  "input": "public/img/keychain.webp"
+ },
+ {
+  "name": "key-name-mint",
+  "sku": "KEY-NAME",
+  "colour": "Mint",
+  "input": "public/img/keychain.webp"
+ },
+ {
+  "name": "xmas-bow-candle-red",
+  "sku": "XMAS-BOW-CANDLE",
+  "colour": "Red",
+  "input": "public/img/xmas-bow-candle.webp"
+ },
+ {
+  "name": "xmas-bow-candle-white",
+  "sku": "XMAS-BOW-CANDLE",
+  "colour": "White",
+  "input": "public/img/xmas-bow-candle.webp"
+ },
+ {
+  "name": "xmas-bow-candle-gold",
+  "sku": "XMAS-BOW-CANDLE",
+  "colour": "Gold",
+  "input": "public/img/xmas-bow-candle.webp"
+ },
+ {
+  "name": "xmas-reindeer-candle-white",
+  "sku": "XMAS-REINDEER-CANDLE",
+  "colour": "White",
+  "input": "public/img/xmas-reindeer-candles.webp"
+ },
+ {
+  "name": "xmas-reindeer-candle-gold",
+  "sku": "XMAS-REINDEER-CANDLE",
+  "colour": "Gold",
+  "input": "public/img/xmas-reindeer-candles.webp"
+ },
+ {
+  "name": "xmas-holy-family-white",
+  "sku": "XMAS-HOLY-FAMILY",
+  "colour": "White",
+  "input": "public/img/xmas-nativity-candle.webp"
+ },
+ {
+  "name": "xmas-holy-family-gold",
+  "sku": "XMAS-HOLY-FAMILY",
+  "colour": "Gold",
+  "input": "public/img/xmas-nativity-candle.webp"
+ },
+ {
+  "name": "xmas-mary-white",
+  "sku": "XMAS-MARY",
+  "colour": "White",
+  "input": "public/img/xmas-madonna-candle.webp"
+ },
+ {
+  "name": "xmas-mary-gold",
+  "sku": "XMAS-MARY",
+  "colour": "Gold",
+  "input": "public/img/xmas-madonna-candle.webp"
+ },
+ {
+  "name": "xmas-reindeer-bauble-red",
+  "sku": "XMAS-REINDEER-BAUBLE",
+  "colour": "Red",
+  "input": "public/img/xmas-reindeer-bauble.webp"
+ },
+ {
+  "name": "xmas-reindeer-bauble-white",
+  "sku": "XMAS-REINDEER-BAUBLE",
+  "colour": "White",
+  "input": "public/img/xmas-reindeer-bauble.webp"
+ },
+ {
+  "name": "xmas-reindeer-bauble-gold",
+  "sku": "XMAS-REINDEER-BAUBLE",
+  "colour": "Gold",
+  "input": "public/img/xmas-reindeer-bauble.webp"
+ },
+ {
+  "name": "xmas-sweater-red",
+  "sku": "XMAS-SWEATER",
+  "colour": "Red",
+  "input": "public/img/xmas-sweater-ornament.webp"
+ },
+ {
+  "name": "xmas-sweater-green",
+  "sku": "XMAS-SWEATER",
+  "colour": "Green",
+  "input": "public/img/xmas-sweater-ornament.webp"
+ },
+ {
+  "name": "xmas-sweater-white",
+  "sku": "XMAS-SWEATER",
+  "colour": "White",
+  "input": "public/img/xmas-sweater-ornament.webp"
+ },
+ {
+  "name": "xmas-spiral-tree-green",
+  "sku": "XMAS-SPIRAL-TREE",
+  "colour": "Green",
+  "input": "public/img/xmas-spiral-tree.webp"
+ },
+ {
+  "name": "xmas-spiral-tree-white",
+  "sku": "XMAS-SPIRAL-TREE",
+  "colour": "White",
+  "input": "public/img/xmas-spiral-tree.webp"
+ },
+ {
+  "name": "xmas-spiral-tree-gold",
+  "sku": "XMAS-SPIRAL-TREE",
+  "colour": "Gold",
+  "input": "public/img/xmas-spiral-tree.webp"
+ },
+ {
+  "name": "xmas-wreath-green",
+  "sku": "XMAS-WREATH",
+  "colour": "Green",
+  "input": "public/img/xmas-wreath.webp"
+ },
+ {
+  "name": "xmas-wreath-red",
+  "sku": "XMAS-WREATH",
+  "colour": "Red",
+  "input": "public/img/xmas-wreath.webp"
+ }
+]

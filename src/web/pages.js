@@ -4,6 +4,7 @@ import { page, waLink } from './layout.js';
 import { SHELVES, PEOPLE, OCCASIONS, BUDGETS, COLOUR_HEX, POLICIES } from './catalog.js';
 import { formatINR } from '../money.js';
 import { istDate } from '../ids.js';
+import { VARIANTS } from './variants.js';
 
 // ---------- helpers ----------
 const DAY = 86400000;
@@ -146,7 +147,7 @@ export function product(ctx, { p, related }) {
   const photos = (p.photos || '').split(',').filter(Boolean);
   const takesText = p.kind === 'name' || p.name_addon;
   const body = html`<nav class="crumbs"><a href="/shop">Shop</a>${p.category ? html` / <a href="/shop/${p.category}">${(SHELVES.find(x => x.key === p.category) || {}).name || p.category}</a>` : ''}</nav>
-<div class="pdp" data-product='${JSON.stringify({ sku: p.sku, name: p.name, price: p.price_paise, kind: p.kind, addon: p.name_addon ? s.name_addon_price : 0, max: p.name_max_len || 14 })}'>
+<div class="pdp" data-product='${JSON.stringify({ sku: p.sku, name: p.name, price: p.price_paise, kind: p.kind, addon: p.name_addon ? s.name_addon_price : 0, max: p.name_max_len || 14, variants: VARIANTS[p.sku] || {} })}'>
   <div class="pdp-media">${(photos.length ? photos : ['/img/photo-soon.svg']).map((u, i) => html`<img src="${u}" alt="${p.name}" width="600" height="600" ${i ? raw('loading="lazy"') : raw('fetchpriority="high"')}>`)}</div>
   <div class="pdp-info">
     <span class="al-tag al-tag-offer">Made to order</span>
@@ -157,7 +158,7 @@ export function product(ctx, { p, related }) {
       <input id="ptext" class="inp" maxlength="${p.name_max_len || 14}" placeholder="Up to ${p.name_max_len || 14} letters" ${p.kind === 'name' ? raw('required') : ''}>
       <label class="check"><input type="checkbox" id="spell"> I've checked the spelling. We print it exactly as typed.</label></div>` : ''}
     <div class="box mto-box"><b>Made when you order. Not before.</b><p>Ships by <b>${fmtDate(ship)}</b> · arrives by about <b>${fmtDate(by)}</b> across India.</p><p class="muted">Every piece is checked by hand before it ships, so we don't take returns.</p></div>
-    ${p.kind === 'quote' ? html`<a class="al-btn al-btn-whatsapp al-btn-md al-btn-block" href="${waLink(ctx, `Hi, I'd like a price for ${p.name} (${p.sku}).`)}">Ask for a price on WhatsApp</a>`
+    ${p.kind === 'quote' ? html`<a class="al-btn al-btn-whatsapp al-btn-md al-btn-block" data-msg="Hi, I'd like a price for ${p.name}" href="${waLink(ctx, `Hi, I'd like a price for ${p.name}${colours[0] ? ` in ${colours[0]}` : ''} (${p.sku}).`)}">Ask for a price on WhatsApp</a>`
       : html`<div class="sticky-buy"><div><b>${priceLabel(p)}</b><span class="muted">Ships ${fmtDate(ship)}</span></div><button class="al-btn al-btn-primary al-btn-md" data-add>${p.season ? 'Pre-order' : 'Add to cart'}</button></div>`}
     <details open><summary>About this gift</summary><p>${p.details || 'Printed in plant-based PLA in our Palnadu studio, then cleaned and checked by hand.'}</p></details>
     <details><summary>Care</summary><p>Keep indoors, out of direct sun and away from heat. Wipe with a dry cloth.</p></details>
