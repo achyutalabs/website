@@ -35,7 +35,7 @@ JOBS = [
     ("floating-hand", None, "Tensegrity floating sculpture: an open hand that seems to hover above a base, held only by thin taut black strings. Matte white with black strings, side three-quarter view so the gap is clear."),
     ("honeycomb-shelves", None, "Set of three hexagon wall shelves mounted on a plain warm-white wall, black frames with orange inner edges, holding a tiny succulent, a small candle and a mini photo frame. Straight-on view."),
     ("card-holder", None, "Minimal business-card holder in matte black, low angled slot holding a small stack of blank white cards. Three-quarter view."),
-    ("cable-winder", None, "Two or three small cable winders in matte black and white, one with a white USB cable neatly wound around it. Top-down three-quarter view."),
+    ("cable-winder", "cable-winder.jpg", "Three round cable winder pucks with a diamond texture (white, green, black), each with a USB cable end coming out. Keep all three, their colours and texture exactly. Leave out the plant and the wall."),
     ("snail-tape", "snail-tape.jpg", "Snail-shaped tape dispenser: coral shell holding the tape roll, cream body, cream eye stalks."),
     ("toothbrush-holder", "toothbrush-holder.jpg", "The wavy two-tone toothbrush holder in the front of the photo (terracotta top, sand bottom). Show only that one holder, whole, upright, three-quarter view. Leave out the rail and the second holder."),
     ("mini-figurine", "mini-figurine.jpg", "Small painted figurine. Keep the face, hair and outfit exactly as they are."),
