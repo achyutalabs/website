@@ -4,26 +4,26 @@
 export const SHELVES = [
   { key: 'figurines', name: 'Figurines', sub: 'From your photo', tint: 'rose', img: '/img/couple.webp', href: '/figurines',
     headline: 'Your people, made small.', intro: 'Couples, families and pets, made from your photo. Free preview before you pay.' },
-  { key: 'decor', name: 'Home décor', sub: 'Vases, shelves', tint: 'butter', img: '/img/vasepink.webp',
+  { key: 'decor', name: 'Home décor', sub: 'Vases, shelves', tint: 'butter', img: '/img/vase.webp',
     headline: 'Small things for a new home.', intro: 'Vases, wall pieces and showpieces, in the colour you pick. Good for housewarmings.' },
   { key: 'desk', name: 'Desk and workspace', short: 'Desk', sub: 'Stands, holders', tint: 'sky', img: '/img/penstand.webp',
     headline: 'A desk they\'ll enjoy.', intro: 'Pen stands, laptop stands and organisers for a first job or a new office.' },
-  { key: 'fidget', name: 'Fidgets and desk toys', short: 'Fidgets', sub: 'From ₹249', tint: 'mint', img: '/img/phonestand.webp',
+  { key: 'fidget', name: 'Fidgets and desk toys', short: 'Fidgets', sub: 'From ₹249', tint: 'mint', img: '/img/dragon.webp',
     headline: 'Something for restless hands.', intro: 'Fidgets, puzzles and flexi pieces for desks and grown-ups.' },
-  { key: 'return-gift', name: 'Return gifts', sub: 'Name keychains', tint: 'peach', img: '/img/keychain.webp',
+  { key: 'return-gift', name: 'Return gifts', sub: 'Name keychains', tint: 'peach', img: '/img/namekeys.webp',
     headline: 'Little things that add up.', intro: 'Name keychains and small gifts, from 10 to 500 pieces.' },
 ];
 
 // word: key into the regional word set (mother/father) or a plain label.
 export const PEOPLE = [
-  { key: 'mother', word: 'mother', tint: 'rose', img: '/img/lamp.webp', intro: 'She\'s kept everything you ever made her. Here\'s one more.' },
+  { key: 'mother', word: 'mother', tint: 'rose', img: '/img/keychain.webp', intro: 'She\'s kept everything you ever made her. Here\'s one more.' },
   { key: 'father', word: 'father', tint: 'sky', img: '/img/penstand.webp', intro: 'For the one who says "don\'t buy me anything".' },
-  { key: 'her', label: 'For her', tint: 'lilac', img: '/img/vasepink.webp', intro: 'Her favourite things, wrapped as a gift.' },
-  { key: 'him', label: 'For him', tint: 'mint', img: '/img/desksign.webp', intro: 'Something for his desk or his shelf.' },
+  { key: 'her', label: 'For her', tint: 'lilac', img: '/img/vase.webp', intro: 'Her favourite things, wrapped as a gift.' },
+  { key: 'him', label: 'For him', tint: 'mint', img: '/img/dragon.webp', intro: 'Something for his desk or his shelf.' },
   { key: 'couple', label: 'For a couple', tint: 'butter', img: '/img/couple.webp', intro: 'For the two of you, or two people you love.' },
-  { key: 'kids', label: 'For kids', tint: 'peach', img: '/img/keychain.webp', intro: 'Things of their own, with their name on.' },
+  { key: 'kids', label: 'For kids', tint: 'peach', img: '/img/namekeys.webp', intro: 'Things of their own, with their name on.' },
   { key: 'pet', label: 'For pet parents', tint: 'rose', img: '/img/pet.webp', intro: 'Their best friend, on the shelf.' },
-  { key: 'team', label: 'For your team', tint: 'sky', img: '/img/trophy.webp', intro: 'Gifts for a new joiner, a big launch or the end of a long year.' },
+  { key: 'team', label: 'For your team', tint: 'sky', img: '/img/namekeys.webp', intro: 'Gifts for a new joiner, a big launch or the end of a long year.' },
 ];
 
 export const OCCASIONS = [

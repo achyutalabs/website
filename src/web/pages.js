@@ -66,7 +66,7 @@ export function home(ctx, { products, seasons }) {
 <section class="sec">${sectionHead('', 'Who\'s it for?')}
   <div class="rail">${PEOPLE.map(p => html`<a href="/gifts-for/${p.key}" class="al-pb"><span class="al-pb-disc" style="background:var(--pastel-${p.tint})"><img src="${p.img}" alt="" loading="lazy"></span><span class="al-pb-lbl">${personLabel(ctx, p)}</span></a>`)}</div></section>
 ${live ? html`<section class="sec"><a class="season-card" href="/season/${live.key}"><span class="lbl">Pre-order now</span><b>${live.headline || live.name}</b><span>Order by ${fmtLong(live.order_by)} · ships from ${fmtLong(live.ships)}</span><span class="more">See the collection →</span></a></section>` : ''}
-<section class="sec">${sectionHead('', 'Shop by shelf')}<div class="tiles">${SHELVES.map(tile)}${live ? tile({ href: `/season/${live.key}`, name: 'This season', sub: live.name, tint: 'lilac' }) : ''}</div></section>
+<section class="sec">${sectionHead('', 'Shop by shelf')}<div class="tiles">${SHELVES.map(tile)}${live ? tile({ href: `/season/${live.key}`, name: 'This season', sub: live.name, tint: 'lilac', img: '/img/xmas.webp' }) : ''}</div></section>
 <section class="sec mto-block"><span class="lbl">Everything is made to order</span><h2 class="h2">Made when you order. Not before.</h2>
   <ol class="reasons">${REASONS.map(([t, d], i) => html`<li><span class="num">${i + 1}</span><div><b>${t}</b><p>${d}</p></div></li>`)}</ol></section>
 ${seasonal.length ? html`<section class="sec">${sectionHead('This season', live.name, [`/season/${live.key}`, 'All'])}${grid(seasonal.slice(0, 4), ctx, { cta: 'Pre-order' })}</section>` : ''}
