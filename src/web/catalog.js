@@ -2,7 +2,7 @@
 // from the Sheet (category, recipients, occasions). Words for family members come from regions.js.
 
 export const SHELVES = [
-  { key: 'figurines', name: 'Figurines', sub: 'From your photo', tint: 'rose', img: '/img/family.webp', href: '/figurines',
+  { key: 'figurines', name: 'Figurines', sub: 'From your photo', tint: 'rose', img: '/img/real-mini-figurine.webp', href: '/figurines',
     headline: 'Your people, made small.', intro: 'Couples, families and pets, made from your photo. Free preview before you pay.' },
   { key: 'decor', name: 'Home décor', sub: 'Vases, shelves', tint: 'butter', img: '/img/vase.webp',
     headline: 'Small things for a new home.', intro: 'Vases, wall pieces and showpieces, in the colour you pick. Good for housewarmings.' },

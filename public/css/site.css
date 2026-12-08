@@ -294,3 +294,15 @@ a.al-btn{text-decoration:none}
 .tiles .al-occ-copy span{font-size:13px;line-height:18px;opacity:.8}
 @media (min-width:720px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
 @media (min-width:1000px){.tiles{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}}
+/* hero carousel: CSS scroll-snap, tiny JS for dots + autoplay */
+.hc{position:relative;max-width:1200px;margin:0 auto}
+.hc-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.hc-track::-webkit-scrollbar{display:none}
+.hc-slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box;margin:0;max-width:none}
+.hc-slide.tint-lilac{background:var(--pastel-lilac)}.hc-slide.tint-rose{background:var(--pastel-rose)}
+.hc-h{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.03em;margin:10px 0 14px}
+.hc-dots{display:flex;justify-content:center;gap:8px;padding:10px 0 4px}
+.hc-dots a{width:8px;height:8px;border-radius:99px;background:var(--ink);opacity:.25;transition:width .2s,opacity .2s}
+.hc-dots a[aria-current="true"]{width:22px;opacity:.85}
+@media (min-width:1000px){.hc-h{font-size:58px;line-height:1}.hc-slide{border-radius:0}}
+@media (prefers-reduced-motion:reduce){.hc-dots a{transition:none}}
