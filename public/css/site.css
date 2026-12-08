@@ -283,3 +283,14 @@ a.al-btn{text-decoration:none}
 .al-occ img{top:50%;transform:translateY(-50%);height:auto;aspect-ratio:1/1;width:min(38%,96px);object-fit:cover;border-radius:12px;filter:none;box-shadow:0 4px 10px rgba(20,20,20,.10)}
 .al-pc-well img:not([src$=".svg"]){left:0;top:0;width:100%;height:100%;object-fit:cover;filter:none}
 .pdp-media img:not([src$=".svg"]){object-fit:cover;padding:0}
+
+/* shelf tiles: image on top, one-line text, even grid */
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tiles .al-occ{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:10px;width:auto;height:auto;padding:10px 10px 14px}
+.tiles .al-occ img{position:static;transform:none;order:-1;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:12px;box-shadow:none;filter:none}
+.tiles .al-occ-copy{max-width:none;min-width:0;padding:0 4px}
+.tiles .al-occ b,.tiles .al-occ-copy span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tiles .al-occ b{font-size:16px;line-height:22px}
+.tiles .al-occ-copy span{font-size:13px;line-height:18px;opacity:.8}
+@media (min-width:720px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media (min-width:1000px){.tiles{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}}

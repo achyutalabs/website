@@ -1,0 +1,22 @@
+name: Make product images (Gemini)
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Only jobs whose name contains this (blank = all)"
+        required: false
+        default: ""
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run script
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 tools/gemini-images/make_images.py "${{ github.event.inputs.only }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gemini-images
+          path: tools/gemini-images/out/
+          retention-days: 7

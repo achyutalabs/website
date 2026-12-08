@@ -53,7 +53,8 @@ const REASONS = [
 // ---------- home ----------
 export function home(ctx, { products, seasons }) {
   const { live, next } = currentSeason(seasons);
-  const fresh = products.filter(p => p.kind !== 'photo' && !p.season).slice(0, 8);
+  const used = new Set(['/img/couple.webp', '/img/real-mini-figurine.webp', '/img/xmas.webp', ...PEOPLE.map(x => x.img), ...SHELVES.map(x => x.img)]);
+  const fresh = products.filter(p => p.kind !== 'photo' && !p.season && p.photos && !used.has(img(p)) && used.add(img(p))).slice(0, 8);
   const seasonal = live ? products.filter(p => p.season === live.key) : [];
   const body = html`
 <section class="al-hero al-hero-compact hero">
@@ -73,7 +74,7 @@ ${seasonal.length ? html`<section class="sec">${sectionHead('This season', live.
 <section class="sec fig-band"><div><span class="lbl">From your photo</span><h2 class="h2">Your people, made small.</h2>
   <p>Upload a photo of the two of you, your family or your pet and see your figurine in about 30 seconds. Free, and you pay only after you approve it.</p>
   <p class="muted">Price on WhatsApp. Made in about ${ctx.settings.make_days + 3} days after you pay.</p>
-  <a class="al-btn al-btn-primary al-btn-md" href="/figurines">Try it with your photo</a></div><img src="/img/couple.webp" alt="A couple figurine" loading="lazy" width="320" height="320"></section>
+  <a class="al-btn al-btn-primary al-btn-md" href="/figurines">Try it with your photo</a></div><img src="/img/real-mini-figurine.webp" alt="A mini figurine made from a photo" loading="lazy" width="320" height="320"></section>
 <section class="sec">${sectionHead('', 'New gifts', ['/shop', 'Shop all'])}${grid(fresh, ctx)}</section>
 <section class="sec box-band"><span class="lbl">Coming soon</span><h2 class="h2">A surprise every month.</h2><p>One or two printed surprises around a theme, for you or someone you love.</p><a class="al-btn al-btn-outline al-btn-md" href="/box">Tell me when it opens</a></section>
 <section class="sec doors"><a href="/corporate" class="door"><b>Gifts for your team.</b><span>Welcome kits, awards and festive gifts. From 10 pieces.</span><span class="more">Get a quote →</span></a>
