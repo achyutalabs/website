@@ -23,3 +23,12 @@ jobs:
       - name: No token yet
         if: env.CLOUDFLARE_API_TOKEN == ''
         run: echo "Add the CLOUDFLARE_API_TOKEN repository secret to deploy."
+      - name: Smoke test the live site
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: |
+          U=https://achyuta-store.ram-venkat578.workers.dev
+          sleep 5
+          for p in / /shop /p/spiral-vase /season /figurines /cart /track /help /story /css/site.css /img/hero-phone.webp /robots.txt; do
+            c=$(curl -s -o /dev/null -w '%{http_code}' "$U$p"); echo "$p $c"; [ "$c" = 200 ] || exit 1
+          done
+          curl -s "$U/robots.txt"
