@@ -1,0 +1,26 @@
+sku,name,kind,category,price,mrp,colours,name_addon,name_max_len,make_days,recipients,occasions,season,photos,hook,details,sort,active,notes
+VASE-SPIRAL,Spiral vase,ready,decor,799,,"Jamun,White,Mint,Butter,Black",no,,3,"mother,her,couple","new-home,birthday,thank-you",,/img/vase.webp,A twist of colour for a single stem.,"About 20 cm tall. Printed in vase mode, so it's light and smooth. For dried or faux flowers; add a glass insert for fresh ones.",10,yes,
+DECOR-FIGURE-FLOWER,Abstract figure with flower holder,ready,decor,899,,"White,Black,Butter",no,,3,"her,mother","new-home,birthday",,,A quiet figure that holds a few stems.,About 20 cm tall with a soft textured finish that hides layer lines.,12,yes,Needs a studio photo
+DECOR-FLOATING-HAND,Floating hand showpiece,ready,decor,999,,"White,Black,Jamun",no,,4,"him,her,team","new-home,thank-you",,,A hand that seems to float. Everyone asks how.,"A tensegrity piece: the parts are held only by strings, so it looks like it floats. About 18 cm tall.",14,yes,Needs a studio photo
+DECOR-HONEYCOMB,Honeycomb wall shelves (set of 3),ready,decor,1199,,"Black + orange,White,Jamun",no,,4,"couple,him,her","new-home",,,Three hexagon shelves for a bare wall.,"Set of 3 hexagons for small plants and keepsakes. Screws included.",16,yes,Needs a studio photo
+VASE-INTERLOCK,Interlocking flower vases,ready,decor,0,,"White,Jamun",no,,3,"couple,mother","new-home,anniversary",,,Two vases that hold each other.,,18,no,PRICE NEEDED
+FIDGET-MYSTERY,Fidget mystery pack (5 pieces),ready,fidget,299,,,no,,2,"him,her,kids,team","birthday,thank-you",,,Five small fidgets. You won't know which until it opens.,,30,yes,Needs a studio photo
+FIDGET-PYRAMID,Impossible pyramid (set of 3),ready,fidget,349,,"Mixed",no,,2,"him,her,team","birthday",,,The puzzle that passes through itself.,,32,yes,Needs a studio photo
+FIDGET-FLEXI,Flexi octopus or dino,ready,fidget,249,,"Octopus,Dino",no,,2,"her,him","birthday,thank-you",,,"Bendy, clicky and oddly calming.",About 15 cm. Pick octopus or dino as the colour option.,34,yes,Needs a studio photo
+FIDGET-DRAGON,Crystal dragon,ready,fidget,599,,"Silk rainbow,Jamun,Black",no,,3,"him,her","birthday",,,A long articulated dragon that moves like it's alive.,About 35 to 40 cm long.,36,yes,Needs a studio photo
+DESK-PEN-NAME,Pen stand with a name,name,desk,0,,"Jamun,White,Black,Sky",,10,3,"father,him,her,team","birthday,thank-you",,/img/penstand.webp,A pen stand with their name on the front.,,20,no,PRICE NEEDED
+DESK-LAPTOP,Laptop stand,ready,desk,0,,"Black,White",no,,3,"him,her,team","birthday",,,,,22,no,PRICE NEEDED
+DESK-CARDS,Card holder,ready,desk,0,,"Black,White,Jamun",no,,2,"him,her,team","thank-you",,,,,24,no,PRICE NEEDED
+DESK-CABLE,Cable winder,ready,desk,0,,"Black,White",no,,2,"him,team","thank-you",,,,,26,no,PRICE NEEDED
+KEY-NAME,Name keychain,name,return-gift,59,,"Jamun,White,Black,Red,Sky,Mint",,10,2,"kids,team,her,him","birthday,wedding,thank-you",,/img/keychain.webp,A keychain with one name on it. Order 50+ for return gifts.,"Bulk 50+ pieces: ask on WhatsApp for ₹35 to ₹45 each.",40,yes,
+FIG-CUSTOM,Custom figurine from your photo,photo,figurines,0,,,,,6,"couple,mother,father,pet","anniversary,wedding,birthday",,/img/couple.webp,,,1,yes,Price on WhatsApp
+XMAS-BOW-CANDLE,Bow candle holder,ready,,0,,"Red,White,Gold",no,,3,,christmas,christmas-2026,,,,50,no,PRICE + PHOTO + LICENCE CHECK
+XMAS-REINDEER-CANDLE,Reindeer candle holder,ready,,0,,"White,Gold",no,,3,,christmas,christmas-2026,,,,51,no,PRICE + PHOTO + LICENCE CHECK
+XMAS-HOLY-FAMILY,Holy family tealight holder,ready,,0,,"White,Gold",no,,3,,christmas,christmas-2026,,,,52,no,PRICE + PHOTO + LICENCE CHECK
+XMAS-MARY,Mother Mary tealight holder,ready,,0,,"White,Gold",no,,3,,christmas,christmas-2026,,,,53,no,PRICE + PHOTO + LICENCE CHECK
+XMAS-REINDEER-BAUBLE,Reindeer bauble,ready,,0,,"Red,White,Gold",no,,2,,christmas,christmas-2026,,,,54,no,PRICE + PHOTO + LICENCE CHECK
+XMAS-SANTA-SITTER,Santa screen sitter,ready,,0,,,no,,2,,christmas,christmas-2026,,,,55,no,PRICE + PHOTO + LICENCE CHECK
+XMAS-SWEATER,Sweater ornament with a name,name,,0,,"Red,Green,White",,10,2,,christmas,christmas-2026,,,,56,no,PRICE + PHOTO + LICENCE CHECK
+XMAS-SPIRAL-TREE,Spiral Christmas tree,ready,,0,,"Green,White,Gold",no,,2,,christmas,christmas-2026,,,,57,no,PRICE + PHOTO + LICENCE CHECK
+XMAS-SNOWMAN,Big snowman,ready,,0,,,no,,4,,christmas,christmas-2026,,,,58,no,PRICE + PHOTO + LICENCE CHECK
+XMAS-WREATH,Mini wreath,ready,,0,,"Green,Red",no,,2,,christmas,christmas-2026,,,,59,no,PRICE + PHOTO + LICENCE CHECK

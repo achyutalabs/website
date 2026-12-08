@@ -1,0 +1,9 @@
+setting,value,note
+free_delivery_over,599,Free delivery when the cart is this much or more. 0 = never free.
+delivery_fee,0,Delivery charge below the free-delivery amount.
+name_addon_price,99,Extra for adding a name to a product marked name_addon = yes.
+make_days,3,"Days to make, when a product has no make_days of its own."
+delivery_days_min,3,"Courier days, low end (shown as ""3-7 days"")."
+delivery_days_max,7,"Courier days, high end."
+free_preview_changes,2,Free design changes before bespoke pricing.
+max_qty_per_item,10,Most of one product in a single order.

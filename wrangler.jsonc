@@ -1,0 +1,25 @@
+{
+  // Achyuta Labs store: pages + API + Telegram bot in one Worker. Static files in public/.
+  "name": "achyuta-store",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "d1_databases": [{ "binding": "DB", "database_name": "achyuta-store", "database_id": "3d9afe83-265e-41fe-8ed6-27562bd6e899" }],
+  "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "achyuta-figurine-photos" }],
+  "triggers": { "crons": ["*/15 * * * *", "30 2 * * *"] },
+  "vars": {
+    "UPI_PAYEE_NAME": "Achyuta Labs",
+    "WHATSAPP_NUMBER": "919951551802",
+    "NOINDEX": "1",
+    "SELLER_LEGAL_NAME": "[Legal name of proprietor]",
+    "SELLER_ADDRESS": "[Studio address], Palnadu, Andhra Pradesh",
+    "SELLER_CONTACT": "[WhatsApp number]"
+  }
+  // NOINDEX=1 keeps search engines out during the soft launch. Set it to "0" for the public launch.
+  // Secrets (wrangler secret put): UPI_ID, TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET, OWNER_CHAT_ID, SMS_TOKEN,
+  // INVOICE_SECRET, PRODUCTS_CSV_URL, SETTINGS_CSV_URL, SEASONS_CSV_URL, GEMINI_API_KEY, TURNSTILE_SECRET (+ var TURNSTILE_SITE_KEY)
+}

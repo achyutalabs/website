@@ -1,0 +1,22 @@
+{
+  "name": "achyuta-store",
+  "version": "1.0.0",
+  "description": "Achyuta Labs online store (Cloudflare Worker)",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "seed": "node scripts/seed-local.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.0"
+  },
+  "type": "module"
+}
