@@ -60,7 +60,7 @@ export function home(ctx, { products, seasons }) {
   <div class="al-hero-copy"><span class="al-kicker">Made to order in Palnadu</span><h1>Gifts that stay.</h1>
     <p>Gifts chosen for the people you love, made when you order and delivered across India.</p>
     <div class="al-hero-ctas"><a class="al-btn al-btn-primary al-btn-md" href="/shop">Find a gift</a><a class="al-btn al-btn-outline al-btn-md" href="/figurines">Custom figurines</a></div></div>
-  <div class="al-hero-stage"><picture><source media="(min-width:900px)" srcset="/img/hero-desk.webp"><img src="/img/hero-phone.webp" alt="Printed gifts on pastel pedestals" width="520" height="420" fetchpriority="high"></picture></div>
+  <div class="al-hero-stage"><picture><source media="(min-width:900px)" srcset="/img/hero-desk.webp"><img src="/img/hero-phone.webp" alt="A gift box opened to show a couple figurine, next to a spiral vase and an Amma keychain" width="900" height="900" fetchpriority="high"></picture></div>
 </section>
 <ul class="al-trust"><li>Made to order</li><li>Checked by hand</li><li>Packed by hand</li><li>Pay by UPI</li><li>A real person on WhatsApp</li></ul>
 <section class="sec">${sectionHead('', 'Who\'s it for?')}

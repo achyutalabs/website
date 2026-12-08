@@ -274,3 +274,7 @@ a.al-btn{text-decoration:none}
 .al-hero-compact .al-hero-stage img{max-height:300px;width:auto}
 .swatch,[data-colour-name]{text-transform:capitalize}
 .pdp-info>.al-tag{justify-self:start}
+
+/* Photo hero */
+.al-hero-stage img,.al-hero-compact .al-hero-stage img{max-width:none;width:100%;border-radius:18px;object-fit:cover;aspect-ratio:1/1;max-height:none}
+@media (min-width:900px){.al-hero-stage img,.al-hero-compact .al-hero-stage img{aspect-ratio:16/9}}
