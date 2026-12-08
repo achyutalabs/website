@@ -19,8 +19,11 @@ jobs:
         run: |
           if [ "${{ github.event.inputs.only }}" = "variants" ]; then python3 tools/gemini-images/make_variants.py; else python3 tools/gemini-images/make_images.py "${{ github.event.inputs.only }}"; fi
       - name: Push results to branch images-out
+        if: always()
         run: |
-          mkdir -p /tmp/o/var && (cp tools/gemini-images/out/*.png /tmp/o/ 2>/dev/null; cp tools/gemini-images/out/var/*.png /tmp/o/var/ 2>/dev/null; true)
+          mkdir -p /tmp/o/var
+          cp tools/gemini-images/out/*.png /tmp/o/ 2>/dev/null || true
+          cp tools/gemini-images/out/var/*.png /tmp/o/var/ 2>/dev/null || true
           git config user.name "image-bot"; git config user.email "image-bot@users.noreply.github.com"
           git fetch origin images-out || true
           git checkout -B images-out ${{ github.sha }} 2>/dev/null
