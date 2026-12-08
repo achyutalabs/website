@@ -9,7 +9,8 @@
   "observability": { "enabled": true },
   "assets": { "directory": "./public", "binding": "ASSETS" },
   "d1_databases": [{ "binding": "DB", "database_name": "achyuta-store", "database_id": "3d9afe83-265e-41fe-8ed6-27562bd6e899" }],
-  "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "achyuta-figurine-photos" }],
+  // R2 is not switched on in the Cloudflare account yet. Once it is, create the bucket and uncomment:
+  // "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "achyuta-figurine-photos" }],
   "triggers": { "crons": ["*/15 * * * *", "30 2 * * *"] },
   "vars": {
     "UPI_PAYEE_NAME": "Achyuta Labs",
