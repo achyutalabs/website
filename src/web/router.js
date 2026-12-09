@@ -7,7 +7,7 @@ import { buildUpiLink } from '../upi.js';
 import { formatINR } from '../money.js';
 import { SHELVES, PEOPLE, OCCASIONS } from './catalog.js';
 
-export const VERSION = '20261209a';
+export const VERSION = '20261209b';
 
 async function hmac(secret, msg) {
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
@@ -27,7 +27,7 @@ function context(request, env, settings, seasons) {
   const w = resolveWordSet({ choice: cookie?.[1], country: request.cf?.country, regionCode: request.cf?.regionCode });
   const { live } = P.currentSeason(seasons);
   const ann = live ? `${live.name} pre-orders close ${P.fmtDate(live.order_by)}` : settings.free_delivery_over ? `Free delivery across India over ${formatINR(settings.free_delivery_over)}` : '';
-  return { origin: url.origin, settings, words: WORDS[w.set], whatsapp: env.WHATSAPP_NUMBER || '919951551802', upiId: env.UPI_ID || '[UPI ID]',
+  return { origin: url.origin, settings, words: WORDS[w.set], whatsapp: env.WHATSAPP_NUMBER || '919949898755', upiId: env.UPI_ID || '[UPI ID]',
     turnstileKey: env.TURNSTILE_SITE_KEY || '', v: VERSION, announcement: ann, noindex: env.NOINDEX === '1' };
 }
 

@@ -14,7 +14,7 @@
   "triggers": { "crons": ["*/15 * * * *", "30 2 * * *"] },
   "vars": {
     "UPI_PAYEE_NAME": "Achyuta Labs",
-    "WHATSAPP_NUMBER": "919951551802",
+    "WHATSAPP_NUMBER": "919949898755",
     "NOINDEX": "1",
     "SELLER_LEGAL_NAME": "[Legal name of proprietor]",
     "SELLER_ADDRESS": "[Studio address], Palnadu, Andhra Pradesh",
