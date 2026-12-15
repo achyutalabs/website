@@ -65,7 +65,7 @@ export function makeStore(db) {
     },
 
     async seasons() {
-      const { results } = await db.prepare('SELECT * FROM seasons WHERE active=1 ORDER BY opens').all();
+      const { results } = await db.prepare("SELECT * FROM seasons s WHERE active=1 AND (opens > date('now', '+330 minutes') OR EXISTS (SELECT 1 FROM products p WHERE p.season = s.key AND p.active = 1)) ORDER BY opens").all();
       return results;
     },
 
