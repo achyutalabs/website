@@ -4,6 +4,14 @@
 // data-quick, data-phone-fld, data-change, data-change-error, data-more, data-approve; ids photo, consent, note, fwa.
 import { html, raw } from '../html.js';
 import { page, waLink } from '../layout.js';
+import { gallery } from '../ui.js';
+
+const EXAMPLES = [
+  { src: '/img/family.webp', alt: 'A family figurine: parents and two children on a round base', w: 800, h: 800 },
+  { src: '/img/couple.webp', alt: 'A couple figurine', w: 1000, h: 1000 },
+  { src: '/img/real-mini-figurine.webp', alt: 'A small single figurine in orange', w: 1000, h: 1000 },
+  { src: '/img/pet.webp', alt: 'A dog figurine', w: 800, h: 800 },
+];
 
 const STEPS = [['choose', 'Your photo'], ['preview', 'Free preview'], ['order', 'Price on WhatsApp']];
 
@@ -71,7 +79,7 @@ export function figurines(ctx, { preview } = {}) {
 </div>
 
 <aside class="fig-aside" aria-labelledby="how-h">
-  <figure class="fig-example"><img src="/img/family.webp" alt="A family figurine: parents and two children on a round base" width="800" height="800" fetchpriority="high"></figure>
+  ${gallery(EXAMPLES, { label: 'Figurines we have made', cls: 'fig-example', first: 'high', auto: 5 })}
   <div class="fig-how">
     <h2 class="t-h2s" id="how-h">How it works</h2>
     <ol class="fig-how-list">
@@ -81,16 +89,11 @@ export function figurines(ctx, { preview } = {}) {
       <li>Approve it, and we send the price and a UPI link on WhatsApp.</li>
       <li>We make it by hand and ship it across India.</li>
     </ol>
-    <div class="fig-thumbs">
-      <img src="/img/couple.webp" alt="A couple figurine" width="1000" height="1000" loading="lazy">
-      <img src="/img/real-mini-figurine.webp" alt="A small single figurine in orange" width="1000" height="1000" loading="lazy">
-      <img src="/img/pet.webp" alt="A dog figurine" width="800" height="800" loading="lazy">
-    </div>
     <p class="t-small">Questions first? <a href="${waLink(ctx, 'Hi, I have a question about figurines.')}">Ask us on WhatsApp</a>.</p>
   </div>
 </aside>
 </div>
 </div>`;
   return page(ctx, { title: 'Custom figurines from your photo', body, path: '/figurines', noindex: !!preview,
-    styles: ['/css/figurines.css'], scripts: ['/js/figurines.js'] });
+    styles: ['/css/ui.css', '/css/figurines.css'], scripts: ['/js/ui.js', '/js/figurines.js'] });
 }
