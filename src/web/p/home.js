@@ -158,5 +158,5 @@ ${live ? seasonBand(ctx, live, seasonal) : ''}
     <div class="btns box-btns"><a class="btn btn-light" href="/box">Tell me when it opens</a><a class="btn btn-ghost-light" href="${waLink(ctx, 'Hi, please tell me on WhatsApp when the monthly gift box opens.')}">Updates on WhatsApp</a></div>
   </div>
 </div></section>`;
-  return page(ctx, { body, path: '/', header: 'over', styles: ['/css/home.css'], scripts: ['/js/home.js'] });
+  return page(ctx, { body, path: '/', header: 'over', styles: ['/css/home.css'], scripts: ['/js/ui.js', '/js/home.js'] });
 }

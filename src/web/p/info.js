@@ -50,7 +50,7 @@ const FAQ = s => [
 ];
 const policyLinks = (current) => html`<nav class="info-links" aria-label="Policies"><h2 class="t-label">Policies</h2><ul role="list">${Object.entries(POLICIES).filter(([k]) => k !== current).map(([k, v]) => html`<li><a href="/policies/${k}"><span>${v.title}</span><span class="info-arrow" aria-hidden="true">→</span></a></li>`)}</ul></nav>`;
 
-export const help = ctx => page(ctx, { title: 'Help and FAQ', path: '/help', styles: CSS, body: html`<div class="wrap info-page info-faq">
+export const help = ctx => page(ctx, { title: 'Help and FAQ', path: '/help', styles: CSS, scripts: ['/js/ui.js'], body: html`<div class="wrap info-page info-faq">
 <div class="info-faq-side">${head('Help', 'Help and FAQ', 'Short answers to what people ask most. Can\'t find yours? Ask us on WhatsApp.')}<a class="btn btn-wa" href="${waLink(ctx, 'Hi, I have a question.')}">Chat on WhatsApp</a></div>
 <div class="info-faq-main">
   <div class="acc">${FAQ(ctx.settings).map(([q, a]) => html`<details><summary>${q}</summary><p>${a}</p></details>`)}</div>

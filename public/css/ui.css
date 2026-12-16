@@ -1,0 +1,19 @@
+/* Shared UI adapted from 21st.dev components: gallery (Thumbnail Carousel). Accordion look stays in base.css (.acc). */
+.gal{display:grid;gap:var(--s3);min-width:0}
+.gal-track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;border-radius:var(--r-lg);background:var(--sand)}
+.gal-track::-webkit-scrollbar{display:none}
+.gal-track:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.gal-slide{margin:0;scroll-snap-align:start;scroll-snap-stop:always;aspect-ratio:var(--gal-ratio,1);overflow:hidden}
+.gal-slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);opacity:.6;transition:transform var(--t-med) var(--ease),opacity var(--t-med) var(--ease)}
+.gal-slide.is-on img,.gal:not(.is-multi) .gal-slide img{transform:none;opacity:1}
+.gal-thumbs{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;padding:var(--s1)}
+.gal-thumbs::-webkit-scrollbar{display:none}
+.gal-thumb{flex:none;width:56px;height:56px;padding:0;border:0;border-radius:var(--r-sm);overflow:hidden;background:var(--sand);cursor:pointer;
+  opacity:.55;box-shadow:0 0 0 1px var(--line);transition:opacity var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease)}
+.gal-thumb img{width:100%;height:100%;object-fit:cover}
+.gal-thumb:hover{opacity:.85}
+.gal-thumb[aria-current]{opacity:1;box-shadow:0 0 0 2px var(--cream),0 0 0 4px var(--jamun)}
+.gal-thumb:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+@media (min-width:1000px){.gal-thumb{width:64px;height:64px}}
+@media (prefers-reduced-motion:reduce){.gal-slide img,.gal-thumb{transition:none}}
