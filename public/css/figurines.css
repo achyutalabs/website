@@ -66,14 +66,10 @@
 
 /* how it works */
 .fig-aside{display:grid;gap:var(--s6)}
-.fig-example{aspect-ratio:1;border-radius:var(--r-lg);overflow:hidden;background:var(--sand)}
-.fig-example img{width:100%;height:100%;object-fit:cover}
 .fig-how{display:grid;gap:var(--s5)}
 .fig-how-list{list-style:none;padding:0;margin:0;counter-reset:how;border-top:1px solid var(--line-2)}
 .fig-how-list li{counter-increment:how;display:grid;grid-template-columns:32px 1fr;gap:var(--s3);padding:var(--s4) 0;border-bottom:1px solid var(--line-2);font-size:var(--fs-card);line-height:1.5}
 .fig-how-list li::before{content:counter(how);font:400 var(--fs-lead)/1.2 var(--serif);color:var(--jamun)}
-.fig-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
-.fig-thumbs img{aspect-ratio:1;width:100%;object-fit:cover;border-radius:var(--r-md);background:var(--sand)}
 .fig-how a{color:var(--jamun)}
 .fig-go{height:auto;min-height:52px;padding-block:var(--s3);white-space:normal;text-align:center;line-height:1.4}
 .fig-card>.cf-turnstile:empty{display:none}

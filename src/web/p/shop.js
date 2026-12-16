@@ -4,9 +4,11 @@ import { page, waLink, icon } from '../layout.js';
 import { SHELVES, PEOPLE, OCCASIONS, BUDGETS, COLOUR_HEX, POLICIES } from '../catalog.js';
 import { formatINR } from '../../money.js';
 import { VARIANTS } from '../variants.js';
+import { gallery } from '../ui.js';
 import { arrival, fmtDate, fmtLong, grid, has, img, personLabel, priceLabel, sectionHead, todayIST } from '../parts.js';
 
 const CSS = ['/css/shop.css'];
+const PDP_CSS = ['/css/ui.css', '/css/shop.css'];
 
 // ---------- shop ----------
 export function shop(ctx, { products, q }) {
@@ -81,7 +83,8 @@ export function product(ctx, { p, related }) {
   const body = html`<div class="wrap pdp-wrap">
 <nav class="crumbs t-small" aria-label="Breadcrumb"><a href="/shop">Shop</a>${p.category ? html`<span aria-hidden="true">/</span><a href="/shop/${p.category}">${shelf?.name || p.category}</a>` : ''}</nav>
 <div class="pdp" data-product='${JSON.stringify({ sku: p.sku, name: p.name, price: p.price_paise, kind: p.kind, addon: p.name_addon ? s.name_addon_price : 0, max: p.name_max_len || 14, variants: VARIANTS[p.sku] || {} })}'>
-  <div class="pdp-media${pics.length > 1 ? ' is-multi' : ''}" aria-label="Photos">${pics.map((u, i) => html`<figure class="pdp-shot"><img src="${u}" alt="${i ? '' : p.name}" width="760" height="950" ${i ? raw('loading="lazy"') : raw('fetchpriority="high"')}></figure>`)}</div>
+  ${pics.length > 1 ? gallery(pics.map((u, i) => ({ src: u, alt: i ? `${p.name}, photo ${i + 1}` : p.name, w: 760, h: 950 })), { label: `Photos of ${p.name}`, cls: 'pdp-gal', first: 'high', ratio: '4/5' })
+    : html`<div class="pdp-media" aria-label="Photos"><figure class="pdp-shot"><img src="${pics[0]}" alt="${p.name}" width="760" height="950" fetchpriority="high"></figure></div>`}
   <div class="pdp-info">
     <div class="pdp-head">
       <span class="tag tag-jamun">${p.season ? 'Pre-order' : 'Made to order'}</span>
@@ -107,7 +110,7 @@ export function product(ctx, { p, related }) {
   </div>
 </div></div>
 ${related.length ? html`<section class="sec wrap">${sectionHead('', 'Goes well with', p.category ? [`/shop/${p.category}`, `More ${shelf ? (shelf.short || shelf.name).toLowerCase() : 'gifts'}`] : null)}${grid(related, ctx)}</section>` : ''}`;
-  return page(ctx, { title: p.name, description: p.hook || undefined, body, path: `/p/${p.slug}`, styles: CSS, scripts: ['/js/product.js'] });
+  return page(ctx, { title: p.name, description: p.hook || undefined, body, path: `/p/${p.slug}`, styles: PDP_CSS, scripts: ['/js/ui.js', '/js/product.js'] });
 }
 
 // ---------- season ----------
