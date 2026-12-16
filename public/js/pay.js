@@ -1,4 +1,10 @@
+// Pay page: copy the UPI ID. The button keeps the ID in data-copy and says "Copied" for a moment.
 (function () {
   var b = document.querySelector('[data-copy]'); if (!b) return;
-  b.title = 'Tap to copy'; b.addEventListener('click', function () { navigator.clipboard && navigator.clipboard.writeText(b.textContent).then(function () { var t = b.textContent; b.textContent = 'Copied ✓'; setTimeout(function () { b.textContent = t; }, 1200); }); });
+  var label = b.textContent;
+  b.addEventListener('click', function () {
+    var id = b.getAttribute('data-copy');
+    var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = label; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(id).then(done, function () {});
+  });
 })();
