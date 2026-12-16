@@ -54,7 +54,7 @@
 .co-rules{display:grid;gap:var(--s2);margin:0;padding:var(--s4);border-radius:var(--r-sm);background:var(--cream);font-size:var(--fs-small);line-height:1.5;color:var(--ink-2);list-style:none}
 .co-rules li{position:relative;padding-left:var(--s4)}
 .co-rules li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--jamun)}
-.co-alert{font-size:var(--fs-small);line-height:1.5;color:var(--danger);background:var(--paper);border-left:3px solid var(--danger);border-radius:var(--r-sm);padding:var(--s3) var(--s4);box-shadow:inset 0 0 0 1px var(--line)}
+.co-alert{font-size:var(--fs-small);line-height:1.5;color:var(--danger);background:var(--paper);box-shadow:inset 0 0 0 1px var(--danger);border-radius:var(--r-sm);padding:var(--s3) var(--s4);box-shadow:inset 0 0 0 1px var(--line)}
 .co-alert[hidden]{display:none}
 
 /* ---------- cart ---------- */

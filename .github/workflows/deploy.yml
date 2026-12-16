@@ -28,7 +28,7 @@ jobs:
         run: |
           U=https://achyuta-store.ram-venkat578.workers.dev
           sleep 5
-          for p in / /shop /p/spiral-vase /season /figurines /cart /track /help /story /css/site.css /img/hero-phone.webp /robots.txt; do
+          for p in / /shop /p/spiral-vase /season /figurines /cart /track /help /story /css/base.css /img/hero-phone.webp /robots.txt; do
             c=$(curl -s -o /dev/null -w '%{http_code}' "$U$p"); echo "$p $c"; [ "$c" = 200 ] || exit 1
           done
           curl -s "$U/robots.txt"

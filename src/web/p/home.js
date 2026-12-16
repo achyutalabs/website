@@ -1,5 +1,5 @@
 // Home page (v2, Melora layout). Sections, top to bottom:
-// hero (A editorial / B minimal, ?hero=b), live season band (only while a season is live), statement,
+// hero (editorial, owner picked A on 2026-12-16), live season band (only while a season is live), statement,
 // made to order grid, services, shelves, how an order works, figurines feature, FAQ, monthly box, footer (layout).
 import { html, raw } from '../html.js';
 import { page, waLink, icon } from '../layout.js';
@@ -25,15 +25,6 @@ const heroA = () => html`<section class="hero hero-a" aria-labelledby="hero-a-h"
 </section>`;
 
 // B: minimal. Dark band, centred headline, one framed photo.
-const heroB = () => html`<section class="hero hero-b" aria-labelledby="hero-b-h">
-  <div class="wrap hero-b-copy">
-    <p class="hero-kicker">Made to order in Palnadu</p>
-    <h1 class="t-display hero-h" id="hero-b-h">${words()}</h1>
-    <p class="hero-lead">Gifts chosen for the people you love, made when you order and delivered across India.</p>
-    ${heroCtas(' hero-b-btns')}
-  </div>
-  <div class="wrap"><figure class="hero-b-frame"><picture><source media="(min-width:800px)" srcset="/img/hero-desk.webp"><img src="/img/hero-phone.webp" alt="A gift box opened to show a couple figurine, next to a spiral vase and an Amma keychain" width="900" height="900" loading="lazy"></picture></figure></div>
-</section>`;
 
 // Season band: shown only while a season is live (Seasons tab), so it swaps without code.
 const seasonBand = (ctx, live, seasonal) => html`<section class="sec">
@@ -90,9 +81,7 @@ export function home(ctx, { products, seasons }) {
   const inl = src => html`<img class="st-img" src="${src}" alt="" loading="lazy" width="120" height="80">`;
 
   const body = html`
-<script>if(/[?&]hero=b(&|$)/i.test(location.search))document.documentElement.classList.add('hero-b-on')</script>
 ${heroA()}
-${heroB()}
 ${live ? seasonBand(ctx, live, seasonal) : ''}
 
 <section class="statement" data-rv>

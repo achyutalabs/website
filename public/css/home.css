@@ -29,20 +29,6 @@
   .hero-a-copy{padding-bottom:var(--s9)}
 }
 
-/* B: minimal, dark band + one framed photo */
-.hero-b{display:none;padding-top:calc(var(--hdr-h) + var(--s8));padding-bottom:var(--s8)}
-.hero-b-copy{display:grid;justify-items:center;text-align:center}
-.hero-b .hero-lead{margin-inline:auto}
-.hero-b-btns{justify-content:center}
-.hero-b-frame{margin-top:var(--s8);border-radius:var(--r-lg);overflow:hidden;aspect-ratio:1;background:var(--night-2)}
-.hero-b-frame picture,.hero-b-frame img{display:block;width:100%;height:100%;object-fit:cover}
-@media (min-width:800px){
-  .hero-b{padding-top:calc(var(--hdr-h) + var(--s9));padding-bottom:var(--s9)}
-  .hero-b-frame{aspect-ratio:16/8;max-width:1120px;margin-inline:auto;margin-top:var(--s8)}
-  .hero-b-frame img{object-position:50% 60%}
-}
-.hero-b-on .hero-a{display:none}
-.hero-b-on .hero-b{display:block}
 
 /* ---------- live season band ---------- */
 .season-band{display:grid;gap:var(--s3);justify-items:start;padding:var(--s7) var(--s5);border-radius:var(--r-lg);background:var(--jamun-soft);color:var(--ink);text-decoration:none}
@@ -130,6 +116,6 @@
 main>.sec:last-child{padding-bottom:0}
 
 /* ---------- reveal on first view (set up by /js/home.js) ---------- */
-.rv [data-rv]:not(.in){opacity:0;transform:translateY(16px)}
+.js .rv [data-rv]:not(.in){opacity:0;transform:translateY(16px)}
 .rv [data-rv]{transition:opacity 700ms var(--ease),transform 700ms var(--ease)}
-@media (prefers-reduced-motion:reduce){.rv [data-rv]:not(.in){opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.js .rv [data-rv]:not(.in){opacity:1;transform:none}}
