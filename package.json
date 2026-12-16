@@ -16,6 +16,8 @@
     "qrcode-generator": "^2.0.4"
   },
   "devDependencies": {
+    "@astryxdesign/cli": "^0.7.26",
+    "@astryxdesign/core": "^0.7.26",
     "wrangler": "^4.171.0"
   },
   "type": "module"
