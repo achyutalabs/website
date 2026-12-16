@@ -1,0 +1,87 @@
+/* Figurines page: calm step-by-step flow beside a sticky "How it works" panel. Adds to base.css; tokens only. */
+.fig-page [hidden]{display:none!important}
+.fig-page{padding-top:var(--s8)}
+.fig-head{display:grid;gap:var(--s4);max-width:680px;margin-bottom:var(--s7)}
+
+.fig-layout{display:grid;gap:var(--s8);align-items:start}
+@media (min-width:1000px){
+  .fig-page{padding-top:var(--s9)}
+  .fig-layout{grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:var(--s9)}
+  .fig-aside{align-self:stretch;align-content:start}
+  .fig-how{position:sticky;top:calc(var(--hdr-h) + var(--s5))}
+}
+@media (min-width:1280px){.fig-layout{grid-template-columns:minmax(0,640px) minmax(0,560px);justify-content:space-between}}
+
+/* 1-2-3 step indicator */
+.fig-steps{list-style:none;padding:0;margin:0 0 var(--s5);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);counter-reset:none}
+.fig-steps li{display:flex;align-items:center;gap:var(--s2);padding-top:var(--s3);border-top:2px solid var(--line-2);font-size:var(--fs-small);color:var(--ink-3);line-height:1.3}
+.fig-steps-n{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1px currentColor;font-size:var(--fs-label);font-weight:600}
+.fig-steps li.is-done{color:var(--ink-2);border-color:var(--ink-2)}
+.fig-steps li[aria-current]{color:var(--ink);border-color:var(--jamun);font-weight:500}
+.fig-steps li[aria-current] .fig-steps-n{background:var(--jamun);color:var(--cream);box-shadow:none}
+
+/* form card */
+.fig-card{background:var(--paper);border-radius:var(--r-lg);padding:var(--s5) var(--s4);display:grid;gap:var(--s6)}
+@media (min-width:600px){.fig-card{padding:var(--s7)}}
+.fig-group{border:0;margin:0;padding:0;min-width:0;display:grid;gap:var(--s3)}
+.fig-legend{padding:0;font-size:var(--fs-card);font-weight:500}
+.fig .chip{position:relative;height:44px;padding:0 var(--s4)}
+.fig .chip small{font-size:var(--fs-small);opacity:.7}
+.fig .chip:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+
+/* photo upload */
+.fig-up{position:relative;display:flex;align-items:center;gap:var(--s4);min-height:112px;padding:var(--s4);border-radius:var(--r-md);border:1px dashed var(--line-2);background:var(--cream);cursor:pointer;transition:border-color var(--t-fast) var(--ease),background var(--t-fast) var(--ease)}
+.fig-up:hover{border-color:var(--ink);background:var(--paper)}
+.fig-up:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+.fig-up input{position:absolute;opacity:0;width:1px;height:1px}
+.fig-up-plus{flex:none;width:56px;height:56px;border-radius:var(--r-sm);background:var(--sand);
+  background-image:linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink));background-size:16px 1.5px,1.5px 16px;background-position:center;background-repeat:no-repeat}
+.fig-up img{flex:none;width:72px;height:72px;object-fit:cover;border-radius:var(--r-sm)}
+.fig-up.has-file{border-style:solid;border-color:var(--line-2);background:var(--paper)}
+.fig-up.has-file .fig-up-plus{display:none}
+.fig-up-copy{display:grid;gap:var(--s1);font-size:var(--fs-small);color:var(--ink-2);line-height:1.45}
+.fig-up-copy b{font-size:var(--fs-card);color:var(--ink);font-weight:500}
+
+.fig-consent{display:grid;gap:var(--s2)}
+.fig-consent .t-small{padding-left:28px}
+.fig-err{padding:var(--s3) var(--s4);border-radius:var(--r-sm);background:var(--jamun-soft);color:var(--danger);font-size:var(--fs-small);line-height:1.45}
+.fig-err[hidden]{display:none}
+.fig-go{height:52px}
+.fig-center{text-align:center}
+.fig-card>.fig-center{margin-top:calc(var(--s4) * -1)}
+
+/* wait */
+.fig-wait{justify-items:center;text-align:center;gap:var(--s2);padding-block:var(--s9)}
+.fig-spin{width:40px;height:40px;margin-bottom:var(--s4);border-radius:50%;border:2px solid var(--sand);border-top-color:var(--jamun);animation:fig-spin 900ms linear infinite}
+@keyframes fig-spin{to{transform:rotate(360deg)}}
+
+/* preview */
+.fig-preview{aspect-ratio:1;border-radius:var(--r-md);overflow:hidden;background:var(--sand)}
+.fig-preview img{width:100%;height:100%;object-fit:contain}
+.fig-card>.fig-preview+.t-small{margin-top:calc(var(--s4) * -1)}
+.fig-change{display:grid;gap:var(--s4);padding:var(--s5);border-radius:var(--r-md);background:var(--cream)}
+.fig-change-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s2)}
+.fig-change .chip{background:var(--paper)}
+.fig-change [hidden]{display:none}
+
+/* how it works */
+.fig-aside{display:grid;gap:var(--s6)}
+.fig-example{aspect-ratio:1;border-radius:var(--r-lg);overflow:hidden;background:var(--sand)}
+.fig-example img{width:100%;height:100%;object-fit:cover}
+.fig-how{display:grid;gap:var(--s5)}
+.fig-how-list{list-style:none;padding:0;margin:0;counter-reset:how;border-top:1px solid var(--line-2)}
+.fig-how-list li{counter-increment:how;display:grid;grid-template-columns:32px 1fr;gap:var(--s3);padding:var(--s4) 0;border-bottom:1px solid var(--line-2);font-size:var(--fs-card);line-height:1.5}
+.fig-how-list li::before{content:counter(how);font:400 var(--fs-lead)/1.2 var(--serif);color:var(--jamun)}
+.fig-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+.fig-thumbs img{aspect-ratio:1;width:100%;object-fit:cover;border-radius:var(--r-md);background:var(--sand)}
+.fig-how a{color:var(--jamun)}
+.fig-go{height:auto;min-height:52px;padding-block:var(--s3);white-space:normal;text-align:center;line-height:1.4}
+.fig-card>.cf-turnstile:empty{display:none}
+@media (max-width:599px){.fig-steps li{flex-direction:column;align-items:flex-start;gap:var(--s1)}}
+/* polish: the jamun serif numeral is the page's one signature, shared by the step bar and "How it works" */
+.fig-steps-n{font:400 var(--fs-card)/1 var(--serif);padding-top:1px}
+.fig-steps li{transition:color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease)}
+.fig-steps li.is-done .fig-steps-n{background:var(--ink-2);color:var(--cream);box-shadow:none}
+/* once a preview is on screen, the sample image below it is noise on a phone */
+@media (max-width:999px){.fig-layout:has([data-step=preview]:not([hidden])) .fig-example{display:none}}
+.fig-card>[data-step],.fig-card{scroll-margin-top:calc(var(--hdr-h) + var(--s4))}
