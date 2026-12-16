@@ -2,6 +2,12 @@
 
 Project-specific guidance for AI coding agents.
 
+SCOPE: the site is server-rendered HTML from a Cloudflare Worker (src/web), styled by public/css/base.css
+(tokens, type, buttons, header, footer, product card) plus one area file per page group (public/css/<area>.css).
+Pages are NOT React. The Astryx block below applies ONLY to React islands under src/islands/ (if any exist).
+For normal pages: use base.css classes and tokens, no raw colours or font sizes, mobile first, and
+screenshot 360px and 1440px of every page you touch before you say it is done.
+
 <!-- ASTRYX:START -->
 Astryx v0.7.26 · 179 components
 CLI: run every command as `npx astryx <cmd>` (shown below as `astryx ...`).

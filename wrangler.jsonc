@@ -19,8 +19,27 @@
     "SELLER_LEGAL_NAME": "[Legal name of proprietor]",
     "SELLER_ADDRESS": "[Studio address], Palnadu, Andhra Pradesh",
     "SELLER_CONTACT": "[WhatsApp number]"
-  }
+  },
   // NOINDEX=1 keeps search engines out during the soft launch. Set it to "0" for the public launch.
   // Secrets (wrangler secret put): UPI_ID, TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET, OWNER_CHAT_ID, SMS_TOKEN,
   // INVOICE_SECRET, PRODUCTS_CSV_URL, SETTINGS_CSV_URL, SEASONS_CSV_URL, GEMINI_API_KEY, TURNSTILE_SECRET (+ var TURNSTILE_SITE_KEY)
+  // Preview of the v2 redesign: separate Worker, same database, no crons (so reminders don't run twice).
+  // Deployed from the "redesign" branch by .github/workflows/deploy-preview.yml.
+  "env": {
+    "preview": {
+      "name": "achyuta-store-preview",
+      "workers_dev": true,
+      "assets": { "directory": "./public", "binding": "ASSETS" },
+      "d1_databases": [{ "binding": "DB", "database_name": "achyuta-store", "database_id": "3d9afe83-265e-41fe-8ed6-27562bd6e899" }],
+      "triggers": { "crons": [] },
+      "vars": {
+        "UPI_PAYEE_NAME": "Achyuta Labs",
+        "WHATSAPP_NUMBER": "919949898755",
+        "NOINDEX": "1",
+        "SELLER_LEGAL_NAME": "[Legal name of proprietor]",
+        "SELLER_ADDRESS": "[Studio address], Palnadu, Andhra Pradesh",
+        "SELLER_CONTACT": "[WhatsApp number]"
+      }
+    }
+  }
 }
