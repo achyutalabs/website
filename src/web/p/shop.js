@@ -1,11 +1,12 @@
-// Shop, product, season and monthly box pages.
-/* eslint-disable no-unused-vars */
+// Shop, product, season and monthly box pages (v2, Melora layout). Styles: /css/shop.css.
 import { html, raw } from '../html.js';
-import { page, waLink } from '../layout.js';
+import { page, waLink, icon } from '../layout.js';
 import { SHELVES, PEOPLE, OCCASIONS, BUDGETS, COLOUR_HEX, POLICIES } from '../catalog.js';
 import { formatINR } from '../../money.js';
 import { VARIANTS } from '../variants.js';
-import { DAY, REASONS, addDays, arrival, card, currentSeason, fmtDate, fmtLong, grid, has, img, makeDays, personLabel, priceLabel, sectionHead, tile, todayIST } from '../parts.js';
+import { arrival, fmtDate, fmtLong, grid, has, img, personLabel, priceLabel, sectionHead, todayIST } from '../parts.js';
+
+const CSS = ['/css/shop.css'];
 
 // ---------- shop ----------
 export function shop(ctx, { products, q }) {
@@ -31,71 +32,143 @@ export function shop(ctx, { products, q }) {
   }
   if (q.sort === 'low') list.sort((a, b) => a.price_paise - b.price_paise);
   if (q.sort === 'high') list.sort((a, b) => b.price_paise - a.price_paise);
-  const qs = (k, v) => { const n = { ...q, [k]: v }; delete n.q; Object.keys(n).forEach(x => !n[x] && delete n[x]); const s = new URLSearchParams(n).toString(); return `/shop${s ? `?${s}` : ''}`; };
-  const chip = (k, v, label) => html`<a class="al-chip${q[k] === v ? ' is-on' : ''}" href="${qs(k, q[k] === v ? '' : v)}">${label}</a>`;
-  const body = html`<section class="sec page-h"><h1 class="h1">${title}</h1>${intro ? html`<p class="muted">${intro}</p>` : ''}</section>
-<section class="sec filters">
-  <div class="al-chips-row scroll">${SHELVES.filter(s => s.key !== 'figurines').map(s => chip('shelf', s.key, s.short || s.name))}<a class="al-chip" href="/figurines">Figurines</a></div>
-  <div class="al-chips-row scroll">${PEOPLE.map(p => chip('for', p.key, personLabel(ctx, p)))}</div>
-  <div class="al-chips-row scroll">${BUDGETS.map(b => chip('budget', b.key, b.label))}${chip('sort', 'low', 'Price: low to high')}${chip('sort', 'high', 'Price: high to low')}</div>
+
+  const qs = (k, v) => { const n = { ...q, [k]: v }; delete n.q; delete n.focus; Object.keys(n).forEach(x => !n[x] && delete n[x]); const s = new URLSearchParams(n).toString(); return `/shop${s ? `?${s}` : ''}`; };
+  const on = (k, v) => (v ? q[k] === v : !q[k]);
+  const chip = (k, v, label) => html`<a class="chip${on(k, v) ? ' is-on' : ''}" href="${qs(k, q[k] === v ? '' : v)}"${on(k, v) ? raw(' aria-current="true"') : ''}>${label}</a>`;
+  const row = (label, chips) => html`<div class="shop-frow"><span class="shop-frow-l">${label}</span><div class="shop-frow-c scroll-x">${chips}</div></div>`;
+  const filtered = !!(q.shelf || q.for || q.occasion || q.budget || q.sort || q.q);
+  const path = q.q || q.budget || q.sort ? '/shop' : shelf ? `/shop/${shelf.key}` : person ? `/gifts-for/${person.key}` : occ ? `/occasions/${occ.key}` : '/shop';
+  const count = `${list.length} ${list.length === 1 ? 'gift' : 'gifts'}`;
+
+  const body = html`<section class="wrap shop-head">
+  <div class="shop-head-t"><span class="t-label muted">${shelf || person || occ ? 'Shop' : 'Made to order'}</span><h1 class="t-h1">${title}</h1></div>
+  <div class="shop-head-r">${intro ? html`<p class="t-lead">${intro}</p>` : ''}
+    <form class="shop-search" role="search" action="/shop" method="get">
+      <label class="sr" for="shop-q">Search gifts</label>
+      <input id="shop-q" class="inp" type="search" name="q" value="${q.q || ''}" placeholder="Search: amma, desk, under 500…" autocomplete="off" enterkeyhint="search"${q.focus === 'search' ? raw(' autofocus') : ''}>
+      <button class="shop-search-b" type="submit" aria-label="Search">${icon('search', 20)}</button>
+    </form>
+  </div>
 </section>
-<section class="sec">${grid(list, ctx)}</section>
-${q.q && !list.length ? '' : ''}`;
-  return page(ctx, { title, body, path: '/shop', tab: 'shop', noindex: !!(q.q || q.sort || q.budget) });
+<section class="wrap shop-filters" aria-label="Filters">
+  ${row('Shelf', html`${chip('shelf', '', 'All')}${SHELVES.filter(s => s.key !== 'figurines').map(s => chip('shelf', s.key, s.short || s.name))}<a class="chip" href="/figurines">Figurines</a>`)}
+  ${row('For', html`${chip('for', '', 'Anyone')}${PEOPLE.map(p => chip('for', p.key, personLabel(ctx, p)))}`)}
+  ${row('Budget', html`${chip('budget', '', 'Any')}${BUDGETS.map(b => chip('budget', b.key, b.label))}`)}
+  ${row('Sort', html`${chip('sort', '', 'Our pick')}${chip('sort', 'low', 'Price: low to high')}${chip('sort', 'high', 'Price: high to low')}`)}
+</section>
+<section class="wrap shop-results">
+  <div class="shop-bar"><p class="t-small" aria-live="polite">${count}</p>${filtered ? html`<a class="link" href="/shop">Clear all</a>` : ''}</div>
+  ${q.q && !list.length ? html`<div class="empty"><p class="t-body">Nothing matched “${q.q}”. Try a shorter word, or tell us what you're looking for and we may be able to make it.</p><div class="btns"><a class="btn btn-sand" href="/shop">See all gifts</a><a class="btn btn-wa" href="${waLink(ctx, `Hi, I'm looking for ${q.q}.`)}">Ask on WhatsApp</a></div></div>` : grid(list, ctx)}
+</section>`;
+  return page(ctx, { title, description: intro || undefined, body, path, styles: CSS, noindex: !!(q.q || q.sort || q.budget) });
 }
 
 // ---------- product ----------
+// "black + orange" -> two-tone swatch.
+const swatchStyle = c => { const [a, b] = c.toLowerCase().split('+').map(x => COLOUR_HEX[x.trim()] || 'var(--sand-2)'); return `--c:${a};--c2:${b || a}`; };
+
 export function product(ctx, { p, related }) {
   const s = ctx.settings;
-  const colours = String(p.colours || '').split(',').filter(Boolean);
+  const colours = String(p.colours || '').split(',').map(c => c.trim()).filter(Boolean);
   const { ship, by } = arrival(p, s);
   const photos = (p.photos || '').split(',').filter(Boolean);
+  const pics = photos.length ? photos : ['/img/photo-soon.svg'];
   const takesText = p.kind === 'name' || p.name_addon;
-  const body = html`<nav class="crumbs"><a href="/shop">Shop</a>${p.category ? html` / <a href="/shop/${p.category}">${(SHELVES.find(x => x.key === p.category) || {}).name || p.category}</a>` : ''}</nav>
+  const shelf = SHELVES.find(x => x.key === p.category);
+  const quote = p.kind === 'quote';
+  const cta = p.season ? 'Pre-order' : 'Add to cart';
+  const body = html`<div class="wrap pdp-wrap">
+<nav class="crumbs t-small" aria-label="Breadcrumb"><a href="/shop">Shop</a>${p.category ? html`<span aria-hidden="true">/</span><a href="/shop/${p.category}">${shelf?.name || p.category}</a>` : ''}</nav>
 <div class="pdp" data-product='${JSON.stringify({ sku: p.sku, name: p.name, price: p.price_paise, kind: p.kind, addon: p.name_addon ? s.name_addon_price : 0, max: p.name_max_len || 14, variants: VARIANTS[p.sku] || {} })}'>
-  <div class="pdp-media">${(photos.length ? photos : ['/img/photo-soon.svg']).map((u, i) => html`<img src="${u}" alt="${p.name}" width="600" height="600" ${i ? raw('loading="lazy"') : raw('fetchpriority="high"')}>`)}</div>
+  <div class="pdp-media${pics.length > 1 ? ' is-multi' : ''}" aria-label="Photos">${pics.map((u, i) => html`<figure class="pdp-shot"><img src="${u}" alt="${i ? '' : p.name}" width="760" height="950" ${i ? raw('loading="lazy"') : raw('fetchpriority="high"')}></figure>`)}</div>
   <div class="pdp-info">
-    <span class="al-tag al-tag-offer">Made to order</span>
-    <h1 class="h1">${p.name}</h1>${p.hook ? html`<p class="hook">${p.hook}</p>` : ''}
-    <div class="price">${priceLabel(p)}${p.mrp_paise ? html` <s>${formatINR(p.mrp_paise)}</s>` : ''}</div>
-    ${colours.length ? html`<div class="al-chips"><span class="al-chips-lbl">Colour: <span data-colour-name>${colours[0]}</span></span><div class="al-chips-row">${colours.map((c, i) => html`<button type="button" class="swatch${i ? '' : ' is-on'}" data-colour="${c}" aria-pressed="${i ? 'false' : 'true'}" style="--c:${COLOUR_HEX[c.toLowerCase()] || '#ccc'}"><span></span>${c}</button>`)}</div></div>` : ''}
-    ${takesText ? html`<div class="fld custom"><label for="ptext">${p.kind === 'name' ? 'Name or text to print' : html`Add a name or text <span class="muted">(optional, +${formatINR(s.name_addon_price)})</span>`}</label>
-      <input id="ptext" class="inp" maxlength="${p.name_max_len || 14}" placeholder="Up to ${p.name_max_len || 14} letters" ${p.kind === 'name' ? raw('required') : ''}>
+    <div class="pdp-head">
+      <span class="tag tag-jamun">${p.season ? 'Pre-order' : 'Made to order'}</span>
+      <h1 class="t-h1 pdp-t">${p.name}</h1>
+      ${p.hook ? html`<p class="t-lead pdp-hook">${p.hook}</p>` : ''}
+      <p class="pdp-price">${priceLabel(p)}${p.mrp_paise ? html` <s>${formatINR(p.mrp_paise)}</s>` : ''}</p>
+    </div>
+    ${colours.length ? html`<fieldset class="pdp-opt"><legend class="lbl">Colour: <span data-colour-name>${colours[0]}</span></legend><div class="pdp-swatches">${colours.map((c, i) => html`<button type="button" class="swatch${i ? '' : ' is-on'}" data-colour="${c}" aria-pressed="${i ? 'false' : 'true'}" style="${swatchStyle(c)}"><span aria-hidden="true"></span>${c}</button>`)}</div></fieldset>` : ''}
+    ${takesText ? html`<div class="fld custom pdp-opt"><label for="ptext">${p.kind === 'name' ? 'Name or text to print' : html`Add a name or text <span class="muted">(optional, +${formatINR(s.name_addon_price)})</span>`}</label>
+      <input id="ptext" class="inp" maxlength="${p.name_max_len || 14}" placeholder="Up to ${p.name_max_len || 14} letters" autocomplete="off" ${p.kind === 'name' ? raw('required') : ''}>
       <label class="check"><input type="checkbox" id="spell"> I've checked the spelling. We print it exactly as typed.</label></div>` : ''}
-    <div class="box mto-box"><b>Made when you order. Not before.</b><p>Ships by <b>${fmtDate(ship)}</b> · arrives by about <b>${fmtDate(by)}</b> across India.</p><p class="muted">Every piece is checked by hand before it ships, so we don't take returns.</p></div>
-    ${p.kind === 'quote' ? html`<a class="al-btn al-btn-whatsapp al-btn-md al-btn-block" data-msg="Hi, I'd like a price for ${p.name}" href="${waLink(ctx, `Hi, I'd like a price for ${p.name}${colours[0] ? ` in ${colours[0]}` : ''} (${p.sku}).`)}">Ask for a price on WhatsApp</a>`
-      : html`<div class="sticky-buy"><div><b>${priceLabel(p)}</b><span class="muted">Ships ${fmtDate(ship)}</span></div><button class="al-btn al-btn-primary al-btn-md" data-add>${p.season ? 'Pre-order' : 'Add to cart'}</button></div>`}
-    <details open><summary>About this gift</summary><p>${p.details || 'Printed in plant-based PLA in our Palnadu studio, then cleaned and checked by hand.'}</p></details>
-    <details><summary>Care</summary><p>Keep indoors, out of direct sun and away from heat. Wipe with a dry cloth.</p></details>
-    <details><summary>Delivery and returns</summary><p>${POLICIES.shipping.short} ${POLICIES.returns.short}</p></details>
-    <p class="muted small">No reviews yet. Bought this one? We'd love a photo on WhatsApp.</p>
-  </div></div>
-${related.length ? html`<section class="sec">${sectionHead('', 'Goes well with')}${grid(related, ctx)}</section>` : ''}`;
-  return page(ctx, { title: p.name, description: p.hook || undefined, body, path: `/p/${p.slug}`, scripts: ['/js/product.js'] });
+    <div class="pdp-mto"><b>Made when you order. Not before.</b>
+      <dl><div><dt>Ships by</dt><dd>${fmtDate(ship)}</dd></div><div><dt>Arrives by about</dt><dd>${fmtDate(by)}</dd></div></dl>
+      <p class="t-small">Delivered across India. Every piece is checked by hand before it ships, so we don't take returns.</p></div>
+    ${quote ? html`<a class="btn btn-wa btn-block pdp-cta" data-wa data-msg="Hi, I'd like a price for ${p.name}" href="${waLink(ctx, `Hi, I'd like a price for ${p.name}${colours[0] ? ` in ${colours[0]}` : ''} (${p.sku}).`)}">${icon('wa', 18)}Ask for a price on WhatsApp</a>`
+      : html`<div class="sticky-buy pdp-buy"><button type="button" class="btn btn-primary btn-block pdp-cta" data-add>${cta} · ${priceLabel(p)}</button></div>`}
+    <div class="acc pdp-acc">
+      <details open><summary>About this gift</summary><p>${p.details || 'Printed in plant-based PLA in our Palnadu studio, then cleaned and checked by hand.'}</p></details>
+      <details><summary>Care</summary><p>Keep indoors, out of direct sun and away from heat. Wipe with a dry cloth.</p></details>
+      <details><summary>Delivery and returns</summary><p>${POLICIES.shipping.short} ${POLICIES.returns.short}</p></details>
+    </div>
+    <p class="t-small pdp-rev">No reviews yet. Bought this one? We'd love a photo on <a href="${waLink(ctx, `Hi, here's a photo of my ${p.name}.`)}">WhatsApp</a>.</p>
+  </div>
+</div></div>
+${related.length ? html`<section class="sec wrap">${sectionHead('', 'Goes well with', p.category ? [`/shop/${p.category}`, `More ${shelf ? (shelf.short || shelf.name).toLowerCase() : 'gifts'}`] : null)}${grid(related, ctx)}</section>` : ''}`;
+  return page(ctx, { title: p.name, description: p.hook || undefined, body, path: `/p/${p.slug}`, styles: CSS, scripts: ['/js/product.js'] });
 }
 
 // ---------- season ----------
+const steps = ships => [
+  ['Pick and pay', 'Choose your gifts and colours, then pay by UPI.'],
+  ['One batch', 'We make the whole season in one batch, only for these orders.'],
+  ['Checked and sent', ships ? `Each piece is checked by hand and ships from ${ships}.` : 'Each piece is checked by hand and ships on the date set for the season.'],
+];
+const howItWorks = ships => html`<section class="sec wrap season-how" aria-labelledby="how-t">
+  <h2 class="t-h2s" id="how-t">How pre-order works</h2>
+  <ol class="season-steps" role="list">${steps(ships).map(([t, d], i) => html`<li><span class="season-n">${String(i + 1).padStart(2, '0')}</span><b>${t}</b><p class="t-small">${d}</p></li>`)}</ol>
+</section>`;
+
 export function season(ctx, { s, products, next }) {
   if (!s) {
-    const body = html`<section class="sec page-h"><span class="lbl">Seasonal pre-orders</span><h1 class="h1">Nothing open right now.</h1>
-      ${next ? html`<p>Next season: <b>${next.name}</b>, opens on ${fmtLong(next.opens)}.</p>` : html`<p>The next season will be announced soon.</p>`}
-      <a class="al-btn al-btn-whatsapp al-btn-md" href="${waLink(ctx, `Hi, please tell me when ${next ? next.name : 'the next season'} pre-orders open.`)}">Tell me on WhatsApp</a></section>`;
-    return page(ctx, { title: 'This season', body, path: '/season' });
+    const body = html`<section class="wrap season-empty">
+  <span class="t-label muted">Seasonal pre-orders</span>
+  <h1 class="t-h1">Nothing open right now.</h1>
+  ${next ? html`<p class="t-lead">Next season: <b>${next.name}</b>, opens on ${fmtLong(next.opens)}.</p>` : html`<p class="t-lead">The next season will be announced soon.</p>`}
+  <div class="btns"><a class="btn btn-wa" href="${waLink(ctx, `Hi, please tell me when ${next ? next.name : 'the next season'} pre-orders open.`)}">${icon('wa', 18)}Tell me on WhatsApp</a><a class="btn btn-sand" href="/shop">Shop all gifts</a></div>
+</section>
+${howItWorks()}`;
+    return page(ctx, { title: 'This season', body, path: '/season', styles: CSS });
   }
   const closed = todayIST() > s.order_by;
-  const body = html`<section class="sec season-hero"><span class="lbl">Pre-order</span><h1 class="h1">${s.headline || s.name}</h1>
-  <p class="dates"><span>Order by <b>${fmtLong(s.order_by)}</b></span><span>Ships from <b>${fmtLong(s.ships)}</b></span></p>
-  ${closed ? html`<p class="warn">Orders for ${s.name} have closed.</p>` : html`<p class="countdown" data-deadline="${s.order_by}T23:59:59+05:30">Closes in <b data-left>…</b></p>`}</section>
-<section class="sec box how"><b>How pre-order works</b><ol><li>Pick your gifts and colours, pay by UPI.</li><li>We print the whole season in one batch, only for these orders.</li><li>Each piece is checked by hand and ships from ${fmtLong(s.ships)}.</li></ol></section>
-<section class="sec">${grid(products, ctx, { cta: closed ? 'View' : 'Pre-order' })}</section>
-${next ? html`<section class="sec"><p class="muted">Next season: <b>${next.name}</b>, opens ${fmtLong(next.opens)}.</p></section>` : ''}`;
-  return page(ctx, { title: s.name, body, path: `/season/${s.key}`, scripts: ['/js/season.js'] });
+  const hero = products[0] ? img(products[0]) : '/img/xmas.webp';
+  const body = html`<section class="wrap season-top"><div class="season-hero dark">
+  <div class="season-copy">
+    <span class="t-label">${closed ? 'Pre-orders closed' : 'Pre-order now'}</span>
+    <h1 class="t-h1">${s.headline || s.name}</h1>
+    <dl class="season-dates"><div><dt>Order by</dt><dd>${fmtLong(s.order_by)}</dd></div><div><dt>Ships from</dt><dd>${fmtLong(s.ships)}</dd></div>${s.event_date ? html`<div><dt>In time for</dt><dd>${fmtLong(s.event_date)}</dd></div>` : ''}</dl>
+    ${closed ? html`<p class="season-warn">Orders for ${s.name} have closed.</p>` : html`<p class="countdown" data-deadline="${s.order_by}T23:59:59+05:30">Closes in <b data-left>…</b></p>`}
+    ${products.length && !closed ? html`<a class="btn btn-light" href="#gifts">See the gifts</a>` : ''}
+  </div>
+  <div class="season-img"><img src="${hero}" alt="" width="760" height="950" fetchpriority="high"></div>
+</div></section>
+${howItWorks(fmtLong(s.ships))}
+<section class="sec wrap" id="gifts">${sectionHead('', `${s.name} gifts`, null, closed ? '' : `Order by ${fmtLong(s.order_by)} and it ships from ${fmtLong(s.ships)}.`)}${grid(products, ctx, { cta: closed ? 'View' : 'Pre-order' })}</section>
+${next ? html`<section class="sec wrap"><p class="t-body season-next">Next season: <b>${next.name}</b>, opens ${fmtLong(next.opens)}.</p></section>` : ''}`;
+  return page(ctx, { title: s.name, body, path: `/season/${s.key}`, styles: CSS, scripts: ['/js/season.js'] });
 }
 
 // ---------- monthly box (coming soon) ----------
 export function box(ctx) {
-  const body = html`<section class="sec page-h"><span class="lbl">Coming soon</span><h1 class="h1">A surprise every month.</h1>
-<p>One or two printed surprises around a theme, for yourself or sent to someone you love. Pick a size and 3, 6 or 12 months. Pay the whole plan upfront, or each month by a UPI link on WhatsApp.</p>
-<a class="al-btn al-btn-whatsapp al-btn-md" href="${waLink(ctx, 'Hi, please tell me when the monthly surprise box opens.')}">Tell me when it opens</a></section>`;
-  return page(ctx, { title: 'Monthly box', body, path: '/box' });
+  const body = html`<section class="wrap box-top">
+  <div class="box-copy">
+    <span class="tag tag-jamun">Coming soon</span>
+    <h1 class="t-h1">A surprise every month.</h1>
+    <p class="t-lead">One or two printed surprises around a theme, for yourself or sent to someone you love. Pick a size and 3, 6 or 12 months. Pay the whole plan upfront, or each month by a UPI link on WhatsApp.</p>
+    <div class="btns"><a class="btn btn-wa" href="${waLink(ctx, 'Hi, please tell me when the monthly surprise box opens.')}">${icon('wa', 18)}Tell me when it opens</a><a class="btn btn-sand" href="/shop">Shop gifts now</a></div>
+  </div>
+  <div class="box-imgs" aria-hidden="true">
+    <img src="/img/vase.webp" alt="" width="760" height="950" fetchpriority="high">
+    <img src="/img/dragon.webp" alt="" width="760" height="950" loading="lazy">
+    <img src="/img/fidget-pyramid.webp" alt="" width="760" height="950" loading="lazy">
+  </div>
+</section>
+<section class="sec wrap"><ul class="box-points" role="list">
+  <li><b>A theme each month</b><p class="t-small">One or two printed surprises, chosen around the month's theme.</p></li>
+  <li><b>3, 6 or 12 months</b><p class="t-small">Pick a size and how long it runs. For yourself or someone you love.</p></li>
+  <li><b>Pay your way</b><p class="t-small">The whole plan upfront, or each month by a UPI link on WhatsApp.</p></li>
+</ul></section>`;
+  return page(ctx, { title: 'Monthly box', body, path: '/box', styles: CSS });
 }
