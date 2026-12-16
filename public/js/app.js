@@ -17,6 +17,8 @@
     products: function () { return fetch('/api/products').then(function (r) { return r.json(); }).then(function (j) { return j.products; }); },
   };
   AL.badge();
+  var over = document.querySelector('[data-over]');
+  if (over) { var solid = function () { over.classList.toggle('is-solid', window.scrollY > 40 || !!document.querySelector('.menu[open]')); }; solid(); window.addEventListener('scroll', solid, { passive: true }); document.addEventListener('toggle', solid, true); }
   document.addEventListener('change', function (e) {
     var r = e.target; if (r.type !== 'radio' || !r.closest('.al-chips-row')) return;
     r.closest('.al-chips-row').querySelectorAll('.al-chip').forEach(function (c) { c.classList.toggle('is-on', c.contains(document.querySelector('input[name="' + r.name + '"]:checked'))); });

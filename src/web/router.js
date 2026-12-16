@@ -7,7 +7,7 @@ import { buildUpiLink } from '../upi.js';
 import { formatINR } from '../money.js';
 import { SHELVES, PEOPLE, OCCASIONS } from './catalog.js';
 
-export const VERSION = '20261215a';
+export const VERSION = '20261216r1';
 
 async function hmac(secret, msg) {
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
