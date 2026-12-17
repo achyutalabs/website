@@ -38,30 +38,38 @@ export function shop(ctx, { products, q }) {
   const qs = (k, v) => { const n = { ...q, [k]: v }; delete n.q; delete n.focus; Object.keys(n).forEach(x => !n[x] && delete n[x]); const s = new URLSearchParams(n).toString(); return `/shop${s ? `?${s}` : ''}`; };
   const on = (k, v) => (v ? q[k] === v : !q[k]);
   const chip = (k, v, label) => html`<a class="chip${on(k, v) ? ' is-on' : ''}" href="${qs(k, q[k] === v ? '' : v)}"${on(k, v) ? raw(' aria-current="true"') : ''}>${label}</a>`;
-  const row = (label, chips) => html`<div class="shop-frow"><span class="shop-frow-l">${label}</span><div class="shop-frow-c scroll-x">${chips}</div></div>`;
   const filtered = !!(q.shelf || q.for || q.occasion || q.budget || q.sort || q.q);
   const path = q.q || q.budget || q.sort ? '/shop' : shelf ? `/shop/${shelf.key}` : person ? `/gifts-for/${person.key}` : occ ? `/occasions/${occ.key}` : '/shop';
   const count = `${list.length} ${list.length === 1 ? 'gift' : 'gifts'}`;
 
-  const body = html`<section class="wrap shop-head">
-  <div class="shop-head-t"><span class="t-label muted">${shelf || person || occ ? 'Shop' : 'Made to order'}</span><h1 class="t-h1">${title}</h1></div>
-  <div class="shop-head-r">${intro ? html`<p class="t-lead">${intro}</p>` : ''}
-    <form class="shop-search" role="search" action="/shop" method="get">
+  const nOn = ['for', 'budget', 'occasion'].filter(k => q[k]).length;
+  const sortName = q.sort === 'low' ? 'Price: low to high' : q.sort === 'high' ? 'Price: high to low' : 'Our pick';
+  const pick = (k, v, label) => html`<a class="shop-opt${on(k, v) ? ' is-on' : ''}" href="${qs(k, v)}"${on(k, v) ? raw(' aria-current="true"') : ''}>${label}</a>`;
+  const showSearch = !!(q.q || q.focus === 'search');
+
+  const body = html`<section class="wrap shop-top">
+  <div class="shop-title"><h1 class="t-h2s">${title}</h1>${intro ? html`<p class="t-small shop-intro">${intro}</p>` : ''}</div>
+  ${showSearch ? html`<form class="shop-search" role="search" action="/shop" method="get">
       <label class="sr" for="shop-q">Search gifts</label>
       <input id="shop-q" class="inp" type="search" name="q" value="${q.q || ''}" placeholder="Search: amma, desk, under 500…" autocomplete="off" enterkeyhint="search"${q.focus === 'search' ? raw(' autofocus') : ''}>
       <button class="shop-search-b" type="submit" aria-label="Search">${icon('search', 20)}</button>
-    </form>
+    </form>` : ''}
+  <div class="shop-bar" aria-label="Filters" role="group">
+    <nav class="shop-shelves scroll-x" aria-label="Shelves">${chip('shelf', '', 'All')}${SHELVES.filter(s => s.key !== 'figurines').map(s => chip('shelf', s.key, s.short || s.name))}<a class="chip" href="/figurines">Figurines</a></nav>
+    <div class="shop-tools">
+      <details class="shop-dd"><summary class="chip${nOn ? ' is-on' : ''}">Filter${nOn ? html` · ${nOn}` : ''}<span class="shop-caret" aria-hidden="true"></span></summary>
+        <div class="shop-pop">
+          <p class="shop-pop-l">For</p><div class="shop-opts">${pick('for', '', 'Anyone')}${PEOPLE.map(p => pick('for', p.key, personLabel(ctx, p)))}</div>
+          <p class="shop-pop-l">Budget</p><div class="shop-opts">${pick('budget', '', 'Any')}${BUDGETS.map(b => pick('budget', b.key, b.label))}</div>
+        </div></details>
+      <details class="shop-dd shop-dd-r"><summary class="chip"><span>Sort<span class="shop-sortv">: ${sortName}</span></span><span class="shop-caret" aria-hidden="true"></span></summary>
+        <div class="shop-pop"><div class="shop-opts shop-opts-col">${pick('sort', '', 'Our pick')}${pick('sort', 'low', 'Price: low to high')}${pick('sort', 'high', 'Price: high to low')}</div></div></details>
+    </div>
   </div>
-</section>
-<section class="wrap shop-filters" aria-label="Filters">
-  ${row('Shelf', html`${chip('shelf', '', 'All')}${SHELVES.filter(s => s.key !== 'figurines').map(s => chip('shelf', s.key, s.short || s.name))}<a class="chip" href="/figurines">Figurines</a>`)}
-  ${row('For', html`${chip('for', '', 'Anyone')}${PEOPLE.map(p => chip('for', p.key, personLabel(ctx, p)))}`)}
-  ${row('Budget', html`${chip('budget', '', 'Any')}${BUDGETS.map(b => chip('budget', b.key, b.label))}`)}
-  ${row('Sort', html`${chip('sort', '', 'Our pick')}${chip('sort', 'low', 'Price: low to high')}${chip('sort', 'high', 'Price: high to low')}`)}
+  <div class="shop-count"><p class="t-small" aria-live="polite">${count}</p>${filtered ? html`<a class="link t-small" href="/shop">Clear all</a>` : ''}</div>
 </section>
 <section class="wrap shop-results">
-  <div class="shop-bar"><p class="t-small" aria-live="polite">${count}</p>${filtered ? html`<a class="link" href="/shop">Clear all</a>` : ''}</div>
-  ${q.q && !list.length ? html`<div class="empty"><p class="t-body">Nothing matched “${q.q}”. Try a shorter word, or tell us what you're looking for and we may be able to make it.</p><div class="btns"><a class="btn btn-sand" href="/shop">See all gifts</a><a class="btn btn-wa" href="${waLink(ctx, `Hi, I'm looking for ${q.q}.`)}">Ask on WhatsApp</a></div></div>` : grid(list, ctx)}
+  ${!list.length ? html`<div class="empty"><p class="t-body">${q.q ? html`Nothing matched “${q.q}”.` : 'No gifts match these filters yet.'} Try fewer filters, or tell us what you're looking for and we may be able to make it.</p><div class="btns"><a class="btn btn-sand" href="/shop">See all gifts</a><a class="btn btn-wa" href="${waLink(ctx, `Hi, I'm looking for ${q.q || 'a gift'}.`)}">Ask on WhatsApp</a></div></div>` : grid(list, ctx)}
 </section>`;
   return page(ctx, { title, description: intro || undefined, body, path, styles: CSS, noindex: !!(q.q || q.sort || q.budget) });
 }

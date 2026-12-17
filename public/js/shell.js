@@ -148,3 +148,12 @@
     });
   }
 })();
+
+// Shop filter/sort dropdowns: one open at a time, close on outside click or Esc.
+(() => {
+  const dds = [...document.querySelectorAll('.shop-dd')];
+  if (!dds.length) return;
+  dds.forEach(d => d.addEventListener('toggle', () => { if (d.open) dds.forEach(o => o !== d && (o.open = false)); }));
+  document.addEventListener('click', e => dds.forEach(d => d.open && !d.contains(e.target) && (d.open = false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') dds.forEach(d => { if (d.open) { d.open = false; d.querySelector('summary').focus(); } }); });
+})();
