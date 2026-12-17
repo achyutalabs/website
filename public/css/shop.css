@@ -4,37 +4,55 @@
 /* base.css gives the last .sec a bottom pad and the footer a top margin: keep one gap, not two. */
 main>.sec:last-child{padding-bottom:0}
 
-/* ---------- shop: page head ---------- */
-.shop-head{display:grid;gap:var(--s5);padding-top:var(--s7);padding-bottom:var(--s6)}
-.shop-head-t{display:grid;gap:var(--s3)}
-.shop-head-r{display:grid;gap:var(--s5);max-width:520px}
-.shop-head-r .t-lead{max-width:46ch}
+/* ---------- shop: compact head + one filter bar, so gifts show in the first screen ---------- */
+.shop-top{display:grid;gap:var(--s3);padding-top:var(--s5);padding-bottom:var(--s3)}
+.shop-title{display:grid;gap:var(--s1)}
+.shop-intro{color:var(--ink-2);max-width:60ch}
 @media (min-width:900px){
-  .shop-head{grid-template-columns:minmax(0,1fr) minmax(0,460px);align-items:end;gap:var(--s7);padding-top:var(--s9);padding-bottom:var(--s7)}
+  .shop-top{padding-top:var(--s6);gap:var(--s4)}
+  .shop-title{grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:var(--s5)}
 }
 
-/* search */
-.shop-search{position:relative}
+/* search (only on search results or ?focus=search; the header search pop-up covers the rest) */
+.shop-search{position:relative;max-width:520px}
 .shop-search .inp{padding-right:52px;border-radius:var(--r-pill);padding-left:var(--s5);background:var(--paper)}
 .shop-search .inp::-webkit-search-cancel-button{display:none}
 .shop-search-b{position:absolute;top:2px;right:2px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink);cursor:pointer}
 .shop-search-b:hover{background:var(--sand)}
 
-/* filters: one tidy horizontally scrolling row each */
-.shop-filters{display:grid;gap:var(--s2);padding-bottom:var(--s6);border-bottom:1px solid var(--line)}
-.shop-frow{display:flex;align-items:center;gap:var(--s3);min-width:0}
-.shop-frow-l{flex:none;width:56px;font-size:var(--fs-label);letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--ink-3)}
-.shop-frow-c{display:flex;gap:var(--s2);min-width:0;flex:1;padding:2px;margin-right:calc(var(--gutter) * -1);padding-right:var(--gutter);
-  -webkit-mask-image:linear-gradient(90deg,var(--ink) calc(100% - var(--s6)),transparent);mask-image:linear-gradient(90deg,var(--ink) calc(100% - var(--s6)),transparent)}
-.shop-frow-c .chip{flex:none;height:40px}
+/* bar: shelves scroll sideways, Filter + Sort stay put on the right */
+.shop-bar{position:relative;display:flex;align-items:center;gap:var(--s2);min-width:0;padding-block:var(--s2);border-block:1px solid var(--line)}
+.shop-shelves{display:flex;gap:var(--s2);flex:1;min-width:0;padding:2px;
+  -webkit-mask-image:linear-gradient(90deg,var(--ink) calc(100% - var(--s5)),transparent);mask-image:linear-gradient(90deg,var(--ink) calc(100% - var(--s5)),transparent)}
+.shop-shelves .chip,.shop-tools .chip{flex:none;height:40px}
+.shop-tools{display:flex;gap:var(--s2);flex:none}
+.shop-dd{position:relative}
+.shop-dd summary{list-style:none;user-select:none}
+.shop-dd summary::-webkit-details-marker{display:none}
+.shop-caret{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);margin-left:2px;transition:transform .2s}
+.shop-dd[open] .shop-caret{transform:translateY(2px) rotate(-135deg)}
+.shop-sortv{display:none}
+.shop-pop{position:absolute;z-index:20;top:calc(100% + var(--s2));right:0;width:min(320px,calc(100vw - var(--gutter) * 2));padding:var(--s4);background:var(--paper);border-radius:var(--r-md);box-shadow:var(--shadow-fab),inset 0 0 0 1px var(--line)}
+.shop-dd-r .shop-pop{width:240px}
+.shop-pop-l{font-size:var(--fs-label);letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--ink-3);margin:0 0 var(--s2)}
+.shop-pop-l:not(:first-child){margin-top:var(--s4)}
+.shop-opts{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.shop-opts-col{flex-direction:column;gap:0}
+.shop-opt{display:inline-flex;align-items:center;min-height:40px;padding:0 var(--s4);border-radius:var(--r-pill);box-shadow:inset 0 0 0 1px var(--line-2);font-size:14px;text-decoration:none;color:var(--ink)}
+.shop-opt:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.shop-opt.is-on{background:var(--ink);color:var(--cream);box-shadow:none}
+.shop-opts-col .shop-opt{box-shadow:none;border-radius:var(--r-sm);padding:0 var(--s3)}
+.shop-opts-col .shop-opt:hover{background:var(--sand)}
+.shop-opts-col .shop-opt.is-on{background:var(--sand);color:var(--ink);font-weight:500}
+/* phone: the pop-up spans the bar so it never runs off screen */
+@media (max-width:899px){.shop-dd{position:static}.shop-pop,.shop-dd-r .shop-pop{left:0;right:0;width:auto}}
 @media (min-width:900px){
-  .shop-frow-l{width:96px}
-  .shop-frow-c{flex-wrap:wrap;margin-right:0;padding-right:2px;-webkit-mask-image:none;mask-image:none}
+  .shop-sortv{display:inline}
+  .shop-shelves{flex-wrap:wrap;-webkit-mask-image:none;mask-image:none}
 }
 
-/* results */
-.shop-results{padding-top:var(--s5)}
-.shop-bar{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);min-height:32px;margin-bottom:var(--s5)}
+.shop-count{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);min-height:24px;color:var(--ink-2)}
+.shop-results{padding-top:var(--s2)}
 
 /* ---------- product page ---------- */
 .pdp-wrap{padding-top:var(--s4)}
