@@ -23,15 +23,25 @@ export function arrival(p, s) {
   return { ship, by: addDays(ship, s.delivery_days_max) };
 }
 
-// Product card (base.css .pc). Image 4:5 on paper, name, price, made-to-order line. Hover shows a quick action on desktop.
+// "black + orange" -> two-tone swatch colours for CSS (--c, --c2).
+export const swatchStyle = c => { const [a, b] = String(c).toLowerCase().split('+').map(x => COLOUR_HEX[x.trim()] || 'var(--sand-2)'); return `--c:${a};--c2:${b || a}`; };
+const colourList = p => String(p.colours || '').split(',').map(x => x.trim()).filter(Boolean);
+// Data for quick add (shell.js): only gifts that can go straight in the bag (ready, priced, no name to type).
+export const quickData = p => p.kind === 'ready' && p.price_paise > 0
+  ? JSON.stringify({ sku: p.sku, name: p.name, slug: p.slug, price: p.price_paise, img: img(p), colours: colourList(p).map(c => [c, swatchStyle(c)]) }) : '';
+
+// Product card (base.css .pc). Image 4:5, name, price, made-to-order line.
+// Ready gifts get a quick add button (bar on hover on desktop, round + on touch); others link to their page.
 export function card(p, ctx, { cta } = {}) {
   const custom = p.kind === 'name' || p.name_addon;
+  const q = quickData(p);
   return html`<article class="pc">
   <a class="pc-media" href="/p/${p.slug}" tabindex="-1" aria-hidden="true">${custom ? html`<span class="tag">Add a name</span>` : ''}<img src="${img(p)}" alt="" loading="lazy" width="760" height="950"></a>
   <h3 class="pc-t"><a href="/p/${p.slug}">${p.name}</a></h3>
   <div class="pc-meta"><span class="pc-price">${priceLabel(p)}</span></div>
   <span class="pc-mto">Made to order · ships in ${makeDays(p, ctx.settings)} days</span>
-  <a class="pc-act" href="/p/${p.slug}">${cta || (p.kind === 'quote' ? 'Ask for a price' : 'View gift')}</a>
+  ${q ? html`<button type="button" class="pc-act pc-quick" data-quick='${q}' aria-label="${colourList(p).length > 1 ? `Choose a colour and add ${p.name} to bag` : `Add ${p.name} to bag`}"><span class="pc-quick-l">${cta && cta !== 'View' ? cta : 'Add to bag'}</span><span class="pc-quick-i" aria-hidden="true">+</span></button>`
+    : html`<a class="pc-act" href="/p/${p.slug}">${cta || (p.kind === 'quote' ? 'Ask for a price' : 'View gift')}</a>`}
 </article>`;
 }
 export const grid = (list, ctx, o) => list.length ? html`<div class="pgrid">${list.map(p => card(p, ctx, o))}</div>`

@@ -23,8 +23,9 @@
     var text = t ? t.value.trim() : '';
     if (p.kind === 'name' && !text) { t.focus(); t.setAttribute('aria-invalid', 'true'); t.setCustomValidity('Please type the name to print.'); t.reportValidity(); return; }
     if (text && spell && !spell.checked) { spell.focus(); alertBox('Please tick “I’ve checked the spelling” first.'); return; }
-    AL.add({ sku: p.sku, colour: colour, text: text || undefined });
-    btn.disabled = true; btn.textContent = 'Added'; setTimeout(function () { location.href = '/cart'; }, 350);
+    var item = { sku: p.sku, colour: colour, text: text || undefined }, label = btn.innerHTML;
+    if (AL.addAndShow) { AL.addAndShow(item); btn.textContent = 'Added'; setTimeout(function () { btn.innerHTML = label; }, 1500); }
+    else { AL.add(item); btn.disabled = true; btn.textContent = 'Added'; setTimeout(function () { location.href = '/cart'; }, 350); }
   });
   function alertBox(msg) {
     var box = root.querySelector('.custom'); if (!box) return;

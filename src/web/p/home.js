@@ -5,7 +5,7 @@ import { html, raw } from '../html.js';
 import { page, waLink, icon } from '../layout.js';
 import { SHELVES, POLICIES } from '../catalog.js';
 import { formatINR } from '../../money.js';
-import { currentSeason, fmtLong, grid, img, sectionHead } from '../parts.js';
+import { currentSeason, fmtLong, fmtDate, arrival, grid, img, sectionHead, swatchStyle } from '../parts.js';
 
 const HEADLINE = ['Gifts', 'that', 'stay.'];
 const words = () => HEADLINE.map((w, i) => html`<span class="hw" style="--i:${i}">${w}</span> `);
@@ -24,7 +24,6 @@ const heroA = () => html`<section class="hero hero-a" aria-labelledby="hero-a-h"
   </div>
 </section>`;
 
-// B: minimal. Dark band, centred headline, one framed photo.
 
 // Season band: shown only while a season is live (Seasons tab), so it swaps without code.
 const seasonBand = (ctx, live, seasonal) => html`<section class="sec">
@@ -59,6 +58,33 @@ const FAQS = s => [
   ['Can I cancel?', POLICIES.cancellation.short],
 ];
 
+// Featured gift (Melora "Everyone's favourite", without the popularity claim): buy it right here.
+// Which gift: Settings key featured_sku, else the spiral vase, else the first priced gift with colours.
+function pickFeatured(products, s) {
+  const ok = p => p && p.kind === 'ready' && p.price_paise > 0 && p.photos && !p.season;
+  return [products.find(p => p.sku === s.featured_sku), products.find(p => p.sku === 'VASE-SPIRAL'), products.find(p => ok(p) && String(p.colours || '').includes(','))].find(ok) || null;
+}
+const featured = (ctx, p) => {
+  const colours = String(p.colours || '').split(',').map(x => x.trim()).filter(Boolean);
+  const { ship, by } = arrival(p, ctx.settings);
+  return html`<section class="sec" data-rv><div class="wrap">
+  ${sectionHead('Featured gift', 'One to start with', ['/shop', 'Shop all'])}
+  <div class="fg" data-feature='${JSON.stringify({ sku: p.sku })}'>
+    <a class="fg-img" href="/p/${p.slug}" tabindex="-1" aria-hidden="true"><img src="${img(p)}" alt="" loading="lazy" width="1000" height="1250"></a>
+    <div class="fg-card">
+      <h3 class="fg-t"><a href="/p/${p.slug}">${p.name}</a></h3>
+      ${p.hook ? html`<p class="t-body">${p.hook}</p>` : ''}
+      <p class="fg-price">${formatINR(p.price_paise)}</p>
+      ${colours.length > 1 ? html`<div class="fg-opt"><p class="lbl">Colour: <span data-fg-colour>${colours[0]}</span></p><div class="fg-sw" role="group" aria-label="Colour">${colours.map((c, i) => html`<button type="button" class="sw" data-c="${c}" aria-pressed="${i ? 'false' : 'true'}" style="${swatchStyle(c)}"><i></i>${c}</button>`)}</div></div>` : ''}
+      <div class="fg-buy"><div class="stepper" role="group" aria-label="Quantity"><button type="button" data-fg-less aria-label="One less" disabled>−</button><output data-fg-qty>1</output><button type="button" data-fg-more aria-label="One more">+</button></div>
+        <button type="button" class="btn btn-primary fg-add" data-fg-add>Add to bag</button></div>
+      <p class="t-small">Made to order. Ships by ${fmtDate(ship)}, arrives by about ${fmtDate(by)}.</p>
+      <a class="link" href="/p/${p.slug}">See full details</a>
+    </div>
+  </div>
+</div></section>`;
+};
+
 // Shelves: first one is the tall card, the rest stack beside it.
 const shelfCard = (s, big) => html`<a href="${s.href || `/shop/${s.key}`}" class="shelf${big ? ' shelf-big' : ''}">
   <img src="${s.img}" alt="" loading="lazy" width="1000" height="1000">
@@ -73,6 +99,8 @@ export function home(ctx, { products, seasons }) {
   const STATEMENT_IMGS = ['/img/real-snail-tape.webp', '/img/keychain.webp', '/img/penstand.webp'];
   const FEATURE_IMGS = ['/img/family.webp', '/img/pet.webp'];
   const used = new Set(['/img/hero-phone.webp', '/img/hero-desk.webp', ...STATEMENT_IMGS, ...FEATURE_IMGS, ...SHELVES.map(x => x.img)]);
+  const feat = pickFeatured(products, s);
+  if (feat) used.add(img(feat));
   const pool = products.filter(p => p.kind !== 'photo' && !p.season && p.photos);
   const priced = pool.filter(p => p.price_paise > 0), rest = pool.filter(p => !(p.price_paise > 0));
   const fresh = [...priced, ...rest].filter(p => !used.has(img(p)) && used.add(img(p))).slice(0, 8);
@@ -109,6 +137,8 @@ ${live ? seasonBand(ctx, live, seasonal) : ''}
   ${sectionHead('', 'How an order works', null, 'Three steps, and you know the delivery date before you pay.')}
   <ol class="steps" role="list">${STEPS(s).map(([t, d], i) => html`<li><span class="step-n">${i + 1}</span><b>${t}</b><p>${d}</p></li>`)}</ol>
 </div></section>
+
+${feat ? featured(ctx, feat) : ''}
 
 <section class="sec" data-rv><div class="wrap">
   ${sectionHead('', 'Figurines from your photo', ['/figurines', 'How it works'])}
