@@ -32,6 +32,7 @@
     "preview": {
       "name": "achyuta-store-preview",
       "workers_dev": true,
+      "routes": [],
       "assets": { "directory": "./public", "binding": "ASSETS" },
       "d1_databases": [{ "binding": "DB", "database_name": "achyuta-store", "database_id": "3d9afe83-265e-41fe-8ed6-27562bd6e899" }],
       "triggers": { "crons": [] },
