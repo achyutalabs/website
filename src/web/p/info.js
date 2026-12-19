@@ -22,7 +22,7 @@ function quotePage(ctx, { path, title, kicker, intro, fields, intent, image, alt
 </form>
 <aside class="info-aside">
   <figure class="info-fig"><img src="${image}" alt="${alt}" width="1000" height="1000" loading="lazy"></figure>
-  <p class="t-small">Prefer to talk first? <a href="${waLink(ctx, `Hi Achyuta Labs, ${intent.toLowerCase()}.`)}">Message us on WhatsApp</a>.</p>
+  <p class="t-small">Prefer to talk first? <a href="${waLink(ctx, `Hi Achyuta Labs, ${intent.toLowerCase()}.`)}">Message us on WhatsApp</a> or email <a href="mailto:${ctx.email}">${ctx.email}</a>.</p>
 </aside>
 </div></div>`;
   return page(ctx, { title, body, path, styles: CSS, scripts: ['/js/waform.js'] });
@@ -51,7 +51,7 @@ const FAQ = s => [
 const policyLinks = (current) => html`<nav class="info-links" aria-label="Policies"><h2 class="t-label">Policies</h2><ul role="list">${Object.entries(POLICIES).filter(([k]) => k !== current).map(([k, v]) => html`<li><a href="/policies/${k}"><span>${v.title}</span><span class="info-arrow" aria-hidden="true">→</span></a></li>`)}</ul></nav>`;
 
 export const help = ctx => page(ctx, { title: 'Help and FAQ', path: '/help', styles: CSS, scripts: ['/js/ui.js'], body: html`<div class="wrap info-page info-faq">
-<div class="info-faq-side">${head('Help', 'Help and FAQ', 'Short answers to what people ask most. Can\'t find yours? Ask us on WhatsApp.')}<a class="btn btn-wa" href="${waLink(ctx, 'Hi, I have a question.')}">Chat on WhatsApp</a></div>
+<div class="info-faq-side">${head('Help', 'Help and FAQ', 'Short answers to what people ask most. Can\'t find yours? Ask us on WhatsApp.')}<a class="btn btn-wa" href="${waLink(ctx, 'Hi, I have a question.')}">Chat on WhatsApp</a><p class="t-small">Or email <a href="mailto:${ctx.email}">${ctx.email}</a></p></div>
 <div class="info-faq-main">
   <div class="acc">${FAQ(ctx.settings).map(([q, a]) => html`<details><summary>${q}</summary><p>${a}</p></details>`)}</div>
   ${policyLinks()}
@@ -61,7 +61,7 @@ export const policy = (ctx, key) => {
   const p = POLICIES[key];
   return p && page(ctx, { title: p.title, path: `/policies/${key}`, styles: CSS, body: html`<div class="wrap info-page info-narrow">${head('Policy', p.title)}
 <div class="info-short"><h2 class="t-label">The short version</h2><p>${p.short}</p></div>
-<p class="t-small info-ask">Questions? <a href="${waLink(ctx)}">WhatsApp us</a>.</p>
+<p class="t-small info-ask">Questions? <a href="${waLink(ctx)}">WhatsApp us</a> or email <a href="mailto:${ctx.email}">${ctx.email}</a>.</p>
 ${policyLinks(key)}</div>` });
 };
 

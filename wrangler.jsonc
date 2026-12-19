@@ -18,7 +18,8 @@
     "NOINDEX": "1",
     "SELLER_LEGAL_NAME": "[Legal name of proprietor]",
     "SELLER_ADDRESS": "[Studio address], Palnadu, Andhra Pradesh",
-    "SELLER_CONTACT": "[WhatsApp number]"
+    "SELLER_CONTACT": "+91 99498 98755 · sayhello@achyutalabs.com",
+        "CONTACT_EMAIL": "sayhello@achyutalabs.com"
   },
   // NOINDEX=1 keeps search engines out during the soft launch. Set it to "0" for the public launch.
   // Secrets (wrangler secret put): UPI_ID, TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET, OWNER_CHAT_ID, SMS_TOKEN,
@@ -38,7 +39,8 @@
         "NOINDEX": "1",
         "SELLER_LEGAL_NAME": "[Legal name of proprietor]",
         "SELLER_ADDRESS": "[Studio address], Palnadu, Andhra Pradesh",
-        "SELLER_CONTACT": "[WhatsApp number]"
+        "SELLER_CONTACT": "+91 99498 98755 · sayhello@achyutalabs.com",
+        "CONTACT_EMAIL": "sayhello@achyutalabs.com"
       }
     }
   }
